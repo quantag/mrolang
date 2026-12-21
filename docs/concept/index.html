@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concept: a hierarchical quantum language · MR(O) lang</title>
-<meta name="description" content="The MR(O) language concept: measurement and rotation as letters, syllables, words and phrases with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.">
+<meta name="description" content="The MR(O) language concept: measurement and rotation as letters, syllables, words, phrases and tasks with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.">
 <link rel="canonical" href="https://mrolang.org/concept/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MR(O) lang">
 <meta property="og:title" content="Concept: a hierarchical quantum language">
-<meta property="og:description" content="The MR(O) language concept: measurement and rotation as letters, syllables, words and phrases with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.">
+<meta property="og:description" content="The MR(O) language concept: measurement and rotation as letters, syllables, words, phrases and tasks with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.">
 <meta property="og:url" content="https://mrolang.org/concept/">
 <meta property="og:image" content="https://mrolang.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Concept: a hierarchical quantum language">
-<meta name="twitter:description" content="The MR(O) language concept: measurement and rotation as letters, syllables, words and phrases with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.">
+<meta name="twitter:description" content="The MR(O) language concept: measurement and rotation as letters, syllables, words, phrases and tasks with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.">
 <meta name="twitter:image" content="https://mrolang.org/og.png">
 <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MR(O): a hierarchical quantum language", "description": "The MR(O) language concept: measurement and rotation as letters, syllables, words and phrases with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.", "url": "https://mrolang.org/concept/", "inLanguage": "en", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com"}, "publisher": {"@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com"}, "about": {"@type": "ComputerLanguage", "name": "MR(O)"}, "image": "https://mrolang.org/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MR(O): a hierarchical quantum language", "description": "The MR(O) language concept: measurement and rotation as letters, syllables, words, phrases and tasks with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.", "url": "https://mrolang.org/concept/", "inLanguage": "en", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com"}, "publisher": {"@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com"}, "about": {"@type": "ComputerLanguage", "name": "MR(O)"}, "image": "https://mrolang.org/og.png"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -36,7 +36,7 @@
 
 </div></div>
 <div class="wrap with-toc">
-<nav class="toc" aria-label="Contents"><div class="toc-h">Contents</div><a href="#mr-a-hierarchical-quantum-language">MR  /  A hierarchical quantum language</a><a href="#from-two-letters-to-whole-algorithms">From two letters to whole algorithms</a><a href="#syllables-and-words">Syllables and words</a><a href="#phrases-and-the-growth-rule">Phrases and the growth rule</a><a href="#o-racle-a-cpu-lambda-lifted-to-the-qpu">(O)racle — a CPU lambda lifted to the QPU</a><a href="#ground-state-of-a-stretched-hydrogen-chain">Ground state of a stretched hydrogen chain</a><a href="#why-the-program-becomes-smaller-and-simpler">Why the program becomes smaller and simpler</a></nav>
+<nav class="toc" aria-label="Contents"><div class="toc-h">Contents</div><a href="#mr-a-hierarchical-quantum-language">MR  /  A hierarchical quantum language</a><a href="#from-two-letters-to-whole-algorithms">From two letters to whole algorithms</a><a href="#syllables-and-words">Syllables and words</a><a href="#phrases-tasks-and-the-growth-rule">Phrases, tasks and the growth rule</a><a href="#o-racle-a-cpu-lambda-lifted-to-the-qpu">(O)racle — a CPU lambda lifted to the QPU</a><a href="#ground-state-of-a-stretched-hydrogen-chain">Ground state of a stretched hydrogen chain</a><a href="#why-the-program-becomes-smaller-and-simpler">Why the program becomes smaller and simpler</a></nav>
 <article class="content">
 <section class="sec"><h2 id="mr-a-hierarchical-quantum-language"><a class="anchor" href="#mr-a-hierarchical-quantum-language">MR &nbsp;/&nbsp; A hierarchical quantum language</a></h2>
 <p class="lead">Quantum algorithms draw on superposition, entanglement, relative phase and interference. Many also exploit symmetries in the problem they solve. These principles give rise to recurring patterns. Using these patterns as building blocks makes even complex quantum algorithms much simpler to describe.</p>
@@ -58,14 +58,18 @@
 <div class="box"><b>Qubits and phases.</b> In a string such as ZX the first symbol acts on the first qubit. ≃ means equal up to a global phase. Inside ctrl the phase of a text is physical, so every expansion carries its exact phase.</div></div>
 <div class="ref">Barenco et al. &nbsp;/&nbsp; Elementary gates for quantum computation, 1995<span>↗</span></div><div class="ref">Litinski &nbsp;/&nbsp; A Game of Surface Codes, on Pauli product rotations and measurements<span>↗</span></div><div class="ref">Bravyi, Smith, Smolin &nbsp;/&nbsp; Trading classical and quantum computational resources, on computation by Pauli measurements, 2016<span>↗</span></div><div class="ref">Gottesman &nbsp;/&nbsp; The Heisenberg representation of quantum computers, on stabilizer circuits, 1998<span>↗</span></div></section>
 <section class="sec"><h2 id="from-two-letters-to-whole-algorithms"><a class="anchor" href="#from-two-letters-to-whole-algorithms">From two letters to whole algorithms</a></h2>
-<p class="lead">Any algorithm can be built from M and R alone. But some fixed combinations of M and R appear again and again, in many algorithms and in many places within one algorithm. Each such recurring pattern earns a name, and the named patterns form the next level. Repeating this step gives syllables, then words, then phrases.</p>
+<p class="lead">Any algorithm can be built from M and R alone. But some fixed combinations of M and R appear again and again, in many algorithms and in many places within one algorithm. Each such recurring pattern earns a name, and the named patterns form the next level. Repeating this step gives syllables, then words, then phrases. One step further, phrases under a classical schedule form tasks.</p>
 <p>So every level is built from the one before it. In the diagram, each box names one element and shows its formula over the level before. Arrows show which elements a formula uses.</p>
-<div class="fig"><svg viewBox="0 0 680 660" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans" style="width:100%">
+<div class="fig"><svg viewBox="0 0 680 796" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans" style="width:100%">
 <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b9ab92"/></marker><marker id="ao" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a3311b"/></marker></defs>
 <rect x="0" y="10" width="680" height="74" fill="none"/>
 <rect x="0" y="142" width="680" height="86" fill="none"/>
 <rect x="0" y="292" width="680" height="186" fill="none"/>
 <rect x="0" y="552" width="680" height="100" fill="none"/>
+<rect x="0" y="708" width="680" height="86" fill="none"/>
+<path d="M252.0,644 C252.0,680.0 252.0,680.0 252.0,715" fill="none" stroke="#c9bb9f" stroke-width="1.1" marker-end="url(#ah)"/>
+<path d="M420.0,644 C420.0,680.0 420.0,680.0 420.0,715" fill="none" stroke="#c9bb9f" stroke-width="1.1" marker-end="url(#ah)"/>
+<path d="M588.0,644 C588.0,680.0 588.0,680.0 588.0,715" fill="none" stroke="#c9bb9f" stroke-width="1.1" marker-end="url(#ah)"/>
 <path d="M215.0,76 C215.0,113.0 58.0,113.0 58.0,149" fill="none" stroke="#c9bb9f" stroke-width="1.1" marker-end="url(#ah)"/>
 <path d="M215.0,76 C215.0,113.0 170.0,113.0 170.0,149" fill="none" stroke="#c9bb9f" stroke-width="1.1" marker-end="url(#ah)"/>
 <path d="M254.0,76 C254.0,113.0 282.0,113.0 282.0,149" fill="none" stroke="#c9bb9f" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#ah)"/>
@@ -178,13 +182,30 @@
 <text x="588.0" y="578" text-anchor="middle" font-weight="700" font-size="11.5" fill="#2e4a3a">amplify(A,O,r)</text>
 <text x="588.0" y="594" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">A (mark(O) reflect(A))ʳ</text>
 <text x="588.0" y="607" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">grover: A = spread</text>
+<rect x="4" y="716" width="160" height="70" rx="8" fill="#ffffff" stroke="#5a4a2e" stroke-dasharray="4 3"/>
+<text x="84.0" y="734" text-anchor="middle" font-weight="700" font-size="11.5" fill="#5a4a2e">task</text>
+<text x="84.0" y="750" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">phrases + schedule + check</text>
+<text x="84.0" y="763" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">returns an answer and its kind</text>
+<rect x="172" y="716" width="160" height="70" rx="8" fill="#f6e3d6"/>
+<text x="252.0" y="734" text-anchor="middle" font-weight="700" font-size="11.5" fill="#7a2a17">search(O)</text>
+<text x="252.0" y="750" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">grover(O,r), r by schedule</text>
+<text x="252.0" y="763" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">check O(x): verified</text>
+<rect x="340" y="716" width="160" height="70" rx="8" fill="#f6e3d6"/>
+<text x="420.0" y="734" text-anchor="middle" font-weight="700" font-size="11.5" fill="#7a2a17">count(O)</text>
+<text x="420.0" y="750" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">qpe of the search step</text>
+<text x="420.0" y="763" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">one run: estimate</text>
+<rect x="508" y="716" width="160" height="70" rx="8" fill="#f6e3d6"/>
+<text x="588.0" y="734" text-anchor="middle" font-weight="700" font-size="11.5" fill="#7a2a17">ground(H,cut)</text>
+<text x="588.0" y="750" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">amplify(A,O,r), read, parity</text>
+<text x="588.0" y="763" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">check O(m): verified</text>
 <text x="4" y="52" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#5a4a2e">LETTERS</text>
 <text x="4" y="143" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#5a4a2e">SYLLABLES</text>
 <text x="4" y="293" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#5a4a2e">WORDS</text>
 <text x="4" y="553" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#5a4a2e">PHRASES</text>
+<text x="4" y="709" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#5a4a2e">TASKS</text>
 </svg></div>
 <div class="grid2" style="margin-top:6px">
-<div class="box"><b>Grammar.</b> “A B” sequence · W<sup>r</sup> repetition · for loops over qubits · if b then W · inv(W). Host loops, such as an optimizer, sit outside the phrase.</div>
+<div class="box"><b>Grammar.</b> “A B” sequence · W<sup>r</sup> repetition · for loops over qubits · if b then W · inv(W). A host loop, such as an optimizer, is a task.</div>
 <div class="box"><b>The problem enters from the CPU.</b> O carries a rule: a classical function written for the CPU and lifted by the runtime (red). Data, such as the terms of a Hamiltonian, sets the crowns and angles of R. Everything else is M and R.</div></div>
 <p>The next sections give the construction rule of each level, then O, then one complete algorithm rewritten step by step.</p></section>
 <section class="sec"><h2 id="syllables-and-words"><a class="anchor" href="#syllables-and-words">Syllables and words</a></h2>
@@ -212,15 +233,25 @@
 <tr><td class="k">evolve(H,τ,r)</td><td class="m">(R(P₁,c₁δ/2) … R(P_L,c_Lδ) … R(P₁,c₁δ/2))<sup>r</sup>, δ = τ/r</td><td>≈ exp(−iHτ) for H = Σ c_j P_j. (2L − 1)·r letters.</td></tr>
 <tr><td class="k">iqft(k)</td><td class="m">had on each qubit; cphase(φ) = R(ZI,φ/4) R(IZ,φ/4) R(ZZ,−φ/4) between pairs</td><td>Inverse Fourier transform: 2k + 3k(k−1)/2 letters. Bit reversal is a relabeling.</td></tr>
 <tr><td class="k">mark(O)</td><td class="m">∏ over S of R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩, exactly. Defined with O below. zero_mark is mark(O) for the f that is 1 at zero alone.</td></tr></table></section>
-<section class="sec"><h2 id="phrases-and-the-growth-rule"><a class="anchor" href="#phrases-and-the-growth-rule">Phrases and the growth rule</a></h2>
-<p class="lead">Words prepare, transform and read registers. A phrase joins them into a complete task with a stated input and output.</p>
+<section class="sec"><h2 id="phrases-tasks-and-the-growth-rule"><a class="anchor" href="#phrases-tasks-and-the-growth-rule">Phrases, tasks and the growth rule</a></h2>
+<p class="lead">Words prepare, transform and read registers. A phrase joins them into one complete quantum text with a stated input and output. A task runs phrases in a dialogue with the CPU and returns a checked answer.</p>
 <h3>Next level — Phrases</h3>
 <p><b>Rule.</b> A phrase composes words with the grammar: sequence, power, loop, classical if. Its signature names what it takes and what it returns: registers, a state, bits. A phrase that returns an answer ends in measurement.</p>
-<table class="t"><tr><th style="width:17%">Phrase</th><th style="width:45%">Formula over words</th><th>Task and what it returns</th></tr>
+<table class="t"><tr><th style="width:17%">Phrase</th><th style="width:45%">Formula over words</th><th>Purpose and what it returns</th></tr>
 <tr><td class="k">correct₃</td><td class="m">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0) R(XII,π/2); (1,1) R(IXI,π/2); (0,1) R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden. Returns the corrected state and the syndrome.</td></tr>
 <tr><td class="k">grover(O,r)</td><td class="m">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1. Returns n bits.</td></tr>
 <tr><td class="k">qpe(U,k)</td><td class="m">spread(k), for j: ctrl(a_j, U^(2^j)), iqft(k), read_all(k)</td><td>Read an eigenphase of U into k bits. Returns k bits and the eigenstate.</td></tr>
 <tr><td class="k">amplify(A,O,r)</td><td class="m">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. Returns the amplified state. grover is amplify with A = spread, followed by read_all.</td></tr></table>
+<h3>Next level — Tasks</h3>
+<p><b>Rule.</b> A task is a dialogue between the CPU and the QPU that ends in an answer of a stated kind. It runs phrases under a schedule, a rule on the CPU that picks each next run from the bits already returned, and it closes with a check. T = (F, S, C, B): a family of phrases F, a schedule S, a check C and a budget B.</p>
+<table class="t"><tr><th style="width:16%">Task</th><th style="width:24%">Phrase</th><th style="width:34%">Schedule and check</th><th>Returns</th></tr>
+<tr><td class="k">search(O)</td><td class="m">grover(O,r)</td><td>r random below k; k grows by 6/5 after each miss. Check: O(x) = 1.</td><td>x, verified; or spent. Expected oracle calls of order √(N/t).</td></tr>
+<tr><td class="k">count(O)</td><td class="m">qpe of mark(O) reflect(spread)</td><td>One run.</td><td>The number of marked inputs, an estimate with its error bar.</td></tr>
+<tr><td class="k">period(O)</td><td class="m">spread O.bits iqft read_all</td><td>Continued fractions on each readout. Check: f(x + r) = f(x).</td><td>r, verified; or spent.</td></tr>
+<tr><td class="k">mean(A,H)</td><td class="m">A M(P_j)</td><td>Terms of H grouped by commutation; shots shared among the groups.</td><td>⟨H⟩, an estimate with its standard error.</td></tr>
+<tr><td class="k">vqe(A(θ),H)</td><td class="m">the task mean</td><td>A classical optimizer over the angles θ.</td><td>An upper estimate of the ground energy.</td></tr>
+<tr><td class="k">ground(H,cut)</td><td class="m">amplify(A,O,r), read_all, parity</td><td>Rerun until the check accepts. Check: O(m) = 1 and the parities hold.</td><td>An energy readout, verified; or spent.</td></tr></table>
+<p>Every value a task returns carries one of five kinds: <span class="m">read</span> (the bits of one run), <span class="m">verified</span> (the check accepted it on the CPU), <span class="m">estimate</span> (a number with its error bar), <span class="m">spent</span> (the budget ran out first) and <span class="m">classical</span> (the CPU alone produced it). A word is fixed by its action; a task is fixed by its guarantee, and any schedule that meets the guarantee is the same task.</p>
 <h3>The growth rule</h3>
 <p>A pattern becomes a named element when it recurs. A new word or phrase enters the vocabulary when it has all five properties.</p>
 <table class="t"><tr><th style="width:5%">#</th><th style="width:18%">Property</th><th>Content</th></tr>
@@ -230,6 +261,7 @@
 <tr><td>4</td><td class="k">Inverse</td><td>inv(W) for turning words. Turning words, built from R alone, stand inside ctrl and reflect; asking words, which contain M, run forward and return bits.</td></tr>
 <tr><td>5</td><td class="k">Reuse</td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr></table>
 <p>Because every element expands into letters, every program has one cost model: a count of R and M letters with their Pauli weights, taken on the compiled form. R letters are counted by their points: one point (π/2) is absorbed as a relabeling, two points (π/4) are Clifford turns, three points (π/8) are the costly turns of fault-tolerant hardware, and a free angle is synthesized from three-point turns.</p>
+<p>A procedure enters the vocabulary as a task when it has all five properties: a classical statement of the problem and its answer; named phrases for every quantum step; a schedule that the CPU computes from the bits already returned; a verdict, so that every return carries its kind; and a guarantee, a stated probability of success with a budget in oracle calls and runs.</p>
 <h3>From the language to the problem</h3>
 <p>Every element so far is built from M and R and is universal across problems. Algorithms also need problem knowledge: which answers are good, which energies are low enough. That knowledge comes from the CPU in two forms. Data, such as the terms of a Hamiltonian or the edges of a graph, sets the crowns and angles of R. A rule, a function that the CPU computes, enters through one element, O.</p></section>
 <section class="sec"><h2 id="o-racle-a-cpu-lambda-lifted-to-the-qpu"><a class="anchor" href="#o-racle-a-cpu-lambda-lifted-to-the-qpu">(O)racle — a CPU lambda lifted to the QPU</a></h2>
@@ -430,6 +462,13 @@ amplify(A, O, 1)                            # interference does the search
 m  = read_all(ph)
 n  = parity(sys);  up = parity(sys[0,2,4,6,8,10])
 if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></div>
+<h3>The program as a task</h3>
+<p>The program above is one phrase with its check. The task around it reruns the phrase on fresh qubits until the check accepts, and returns the energy with its kind.</p>
+<div class="codewrap"><div class="clabel">MR(O) / THE TASK</div><pre class="code">task ground(H, cut) -&gt; E : verified | spent
+    repeat within runs &lt;= B:
+        (m, n, up) = h6(H, cut)          # the phrase above, on fresh qubits
+        if O(m) and n = 0 and up = 1: return energy_of(m) verified
+    spent</pre></div>
 <h3>Where the simplicity comes from</h3>
 <div class="grid2">
 <div class="box"><b>Physics as letters.</b> The Hamiltonian is a sum of Pauli strings, and so are its evolution, its symmetries and its readout. In MR each of them is directly one letter or one word.</div>

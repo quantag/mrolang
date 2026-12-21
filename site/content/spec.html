@@ -1,5 +1,5 @@
 <h1>1. Programs</h1>
-<p>An MR(O) program acts on named registers of qubits and on classical bits. It is a sequence of statements read from top to bottom. Every quantum statement expands, through a finite chain of definitions, into the two letters M and R. The problem sets their crowns and angles: a rule enters through the Seal O, and numbers enter as named data such as the terms of a Hamiltonian.</p>
+<p>An MR(O) program acts on named registers of qubits and on classical bits. It is a sequence of statements read from top to bottom, and of tasks that a host calls by name. Every quantum statement expands, through a finite chain of definitions, into the two letters M and R. The problem sets their crowns and angles: a rule enters through the Seal O, and numbers enter as named data such as the terms of a Hamiltonian.</p>
 <table class="t">
 <tr><th style="width:26%">Term</th><th>Definition</th></tr>
 <tr><td><b>Qubit</b></td><td>A fresh qubit starts in |0⟩. Qubits are named by register and index, <span class="tf">sys[3]</span>, or by a bare name for a register of size one.</td></tr>
@@ -7,6 +7,7 @@
 <tr><td><b>Bit</b></td><td>A classical value 0 or 1 returned by M. Bits are named by assignment and may control later statements.</td></tr>
 <tr><td><b>Time order</b></td><td><span class="tf">A B</span> applies A first, then B.</td></tr>
 <tr><td><b>Equivalence</b></td><td>≃ is equality up to a global phase. For a whole program a compiler may emit any sequence of letters with the same action up to a global phase. Inside ctrl the phase of a text is physical: there the compiler keeps the exact action of the normative expansion. A compiled form may borrow fresh ancillas and returns them to |0⟩.</td></tr>
+<tr><td><b>Host</b></td><td>The classical computer that runs the program: it calls tasks, holds their classical state between runs and receives each answer with its kind.</td></tr>
 <tr><td><b>Data</b></td><td>Classical numbers that the host supplies under a name: the terms c_j, P_j of a Hamiltonian H, the edges of a graph, the angles of an ansatz. Data sets crowns and angles of R.</td></tr>
 </table>
 
@@ -23,6 +24,7 @@
 <tr><td class="tf">O = lift(f, bits = n)</td><td>An oracle for a classical function f : {0,1}<sup>n</sup> → {0,1}, given as machine code for the CPU.</td><td>Defined in section 6. Expands into R through its phase form mark(O) and its bit form O.bit(y).</td></tr>
 </table>
 <div class="rule"><b>Postulate of completeness.</b> Rotations about Pauli strings of weight one and two generate every unitary, and M adds every readout and feedback. Every quantum algorithm is a sequence of M and R; the problem chooses their crowns and angles, through the Seal and through data.</div>
+<div class="rule"><b>Postulate of the task.</b> Every quantum algorithm is a task: phrases of M and R, steered by rules, closed by a check.</div>
 <div class="rule"><b>Postulate of necessity.</b> Each letter carries its own share. Texts of M, with R of one and two points (angles π/2 and π/4), are stabilizer texts, which a classical computer follows in polynomial time. The third point, R(P,π/8), opens the full power of the quantum computer, and M brings every answer to the classical world.</div>
 
 <!-- section -->
@@ -30,7 +32,7 @@
 <p>The grammar of the text form, in EBNF. Whitespace separates tokens; a line break ends a statement unless the next line is indented, which continues it. The body of <span class="tf">for</span> and of <span class="tf">if</span> is the rest of its line; when the line ends at the colon, the body is the block of indented lines that follow. <span class="tf">#</span> starts a comment to the end of the line.</p>
 <pre class="code">program    = { line } ;
 line       = statement { ";" statement } ;
-statement  = qubits | oracle | worddef | assign | if | seq ;
+statement  = qubits | oracle | worddef | taskdef | assign | if | seq ;
 
 qubits     = "qubits" reg { "," reg } ;
 reg        = name [ expr ] ;
@@ -54,6 +56,16 @@ binder     = name | "(" name "," name ")" ;
 if         = "if" cond ":" body ;
 body       = simple { ";" simple } ;
 simple     = seq | assign ;
+
+taskdef    = "task" name "(" [ name { "," name } ] ")" "->" name ":" kind { "|" kind } block ;
+kind       = "read" | "verified" | "estimate" | "spent" | "classical" ;
+block      = hline { hline } ;
+hline      = let | run | repeat | hif | return | kind ;
+let        = name "=" hexpr ;
+run        = name "=" ( call | group ) ;
+repeat     = "repeat" [ expr "times" | "within" cond ] ":" block ;
+hif        = "if" cond ":" hline ;
+return     = "return" hexpr kind [ "±" hexpr ] ;
 cond       = test { "and" test } ;
 test       = name [ "=" expr ]
            | "(" name { "," name } ")" "=" "(" expr { "," expr } ")"
@@ -69,6 +81,7 @@ expr       = [ "-" ] term { ( "+" | "-" | "*" | "/" | "^" ) term } ;
 term       = number | "pi" | name [ "(" expr ")" ] | "(" expr ")" ;
 name       = alpha { alpha | digit | "_" | "." } ;
 number     = digit { digit } [ "." digit { digit } ] ;</pre>
+<p>The lines of a task form an indented block under its head. <span class="tf">hexpr</span> is a classical expression of the host, with <span class="tf">uniform(k)</span> for a random whole number below k. The five kind words stand in a signature, after <span class="tf">return</span>, and alone as the last line of a block.</p>
 <p>Example, a complete program:</p>
 <pre class="code">qubits sys 12, ph 9
 O = lift(below_cut, bits = 9)               # the rule, from the CPU
@@ -81,6 +94,15 @@ amplify(A, O, 1)                            # interference does the search
 m  = read_all(ph)
 n  = parity(sys);  up = parity(sys[0,2,4,6,8,10])
 if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
+<p>Example, a task:</p>
+<pre class="code">task search(O, n) -&gt; x : verified | spent
+    k = 1
+    repeat within q &lt;= B:
+        r = uniform(k)                 # rounds of this run
+        x = grover(O, r)               # the phrase, on fresh qubits
+        if O(x): return x verified     # the Seal checks its own answer
+        k = min(6/5 * k, sqrt(2^n))
+    spent</pre>
 
 <!-- section -->
 <h1>4. Grammar of composition</h1>
@@ -93,15 +115,27 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <tr><td class="tf">for j in a..b: W</td><td>Unrolls W once per value of j, in order. <span class="tf">for i:</span> runs over every qubit of the register in use.</td></tr>
 <tr><td class="tf">if b: W</td><td>W runs when the classical bit b is 1. Information flows forward.</td></tr>
 <tr><td class="tf">word N = W</td><td>Binds the name N to W. A local definition is visible to the rest of the program.</td></tr>
+<tr><td class="tf">task N(a) -> x : kinds</td><td>Binds the name N to a dialogue of the host with the QPU: lines that run phrases, compute on the CPU, repeat, test and return. Each run of a phrase starts on fresh qubits.</td></tr>
 </table>
-<p>Host loops, such as an optimizer over angles, sit outside the program. A phrase runs to its end and hands its bits to the host.</p>
+<p>A host loop, such as an optimizer over angles, is a task. A phrase runs to its end and hands its bits to the task that called it.</p>
 <h2>4.1 Kinds of text</h2>
-<p>Every text has one of three kinds, and the kind decides which forms accept it.</p>
+<p>Every text has one of four kinds, and the kind decides which forms accept it.</p>
 <table class="t">
 <tr><th style="width:18%">Kind</th><th style="width:34%">Made of</th><th>Forms it enters</th></tr>
 <tr><td><b>Turning</b></td><td>R alone</td><td>Has inv; stands inside ctrl, reflect and powers. Its action is a unitary with an exact phase.</td></tr>
 <tr><td><b>Asking</b></td><td>Contains M</td><td>Runs forward; returns bits; its bits steer later text through if.</td></tr>
 <tr><td><b>Rule</b></td><td>O and data</td><td>Evaluated on the CPU; sets crowns and angles of turning text; O(m) tests a measured value.</td></tr>
+<tr><td><b>Dialogue</b></td><td>Asking text and rule in turn</td><td>A task. Holds classical state between runs; each next run is chosen from the bits already returned; returns a value with its kind.</td></tr>
+</table>
+<h2>4.2 Kinds of result</h2>
+<p>Every value a task returns carries exactly one kind. The kind states what the value promises.</p>
+<table class="t">
+<tr><th style="width:18%">Kind</th><th>Promise</th></tr>
+<tr><td class="tf">read</td><td>The bits of one run, as measured.</td></tr>
+<tr><td class="tf">verified</td><td>The check accepted the value on the CPU, such as O(x) = 1.</td></tr>
+<tr><td class="tf">estimate</td><td>A number with an error bar that holds with a stated probability.</td></tr>
+<tr><td class="tf">spent</td><td>The budget ran out before the check accepted a value.</td></tr>
+<tr><td class="tf">classical</td><td>The CPU alone produced the value.</td></tr>
 </table>
 
 <!-- section -->
@@ -135,14 +169,43 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <tr><td class="tf">O.bit(y)</td><td class="tf">∏<sub>S</sub> R(Z_S⊗I, πĉ_S/2) R(Z_S⊗X, −πĉ_S/2)</td><td>|x,y⟩ → |x, y⊕f(x)⟩, exactly.</td></tr>
 </table>
 <h2>5.3 Phrases</h2>
-<p>A phrase composes words with the grammar into a complete task. Its signature names what it takes and what it returns: registers, a state, bits. A phrase that returns an answer ends in M.</p>
+<p>A phrase composes words with the grammar into one complete quantum text. Its signature names what it takes and what it returns: registers, a state, bits. A phrase that returns an answer ends in M.</p>
 <table class="t">
-<tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Task and what it returns</th></tr>
+<tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Purpose and what it returns</th></tr>
 <tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden. Returns the corrected state and the syndrome (a,b).</td></tr>
 <tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1. Returns n bits.</td></tr>
 <tr><td class="tf">qpe(U,k)</td><td class="tf">spread(k); for j: ctrl(a_j, U^(2^j)); iqft(k); read_all(k)</td><td>Read an eigenphase of U into k bits. Returns k bits and the eigenstate.</td></tr>
 <tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. Returns the amplified state.</td></tr>
 </table>
+<h2>5.4 Tasks</h2>
+<p>A task is a dialogue between the CPU and the QPU that ends in an answer of a stated kind: T = (F, S, C, B), with F a family of phrases, S the schedule that picks the next run from the bits already returned, C the check that accepts an answer, and B the budget. A task is fixed by its guarantee: any schedule that meets the guarantee is the same task. N = 2ⁿ is the size of the domain of the Seal.</p>
+<table class="t">
+<tr><th style="width:15%">Task</th><th style="width:22%">Phrase</th><th style="width:24%">Schedule and check</th><th style="width:13%">Kind</th><th>Guarantee</th></tr>
+<tr><td class="tf">sample(n)</td><td class="tf">spread read_all</td><td>One run.</td><td class="tf">read</td><td>Uniform bits.</td></tr>
+<tr><td class="tf">search(O)</td><td class="tf">grover(O,r)</td><td>r random below k; k grows by 6/5 after each miss. Check: O(x) = 1.</td><td class="tf">verified, spent</td><td>Expected q of order √(N/t) for t marked inputs.</td></tr>
+<tr><td class="tf">min(O)</td><td class="tf">grover with the threshold Seal “cost below y”</td><td>y falls to each verified better cost. Check: cost(x) = y.</td><td class="tf">verified</td><td>x is a least-cost input with probability ≥ 1/2 within 22.5√N + 1.4 lg²N calls.</td></tr>
+<tr><td class="tf">count(O)</td><td class="tf">qpe of the step mark(O) reflect(spread)</td><td>One run.</td><td class="tf">estimate</td><td>The count within ε with probability ≥ 8/π².</td></tr>
+<tr><td class="tf">ampest(A,O)</td><td class="tf">qpe of the step mark(O) reflect(A)</td><td>One run.</td><td class="tf">estimate</td><td>The amplitude within ε with probability ≥ 8/π².</td></tr>
+<tr><td class="tf">period(O)</td><td class="tf">spread O.bits iqft read_all</td><td>Continued fractions on each readout, least common multiple across runs. Check: f(x + r) = f(x).</td><td class="tf">verified, spent</td><td>A constant chance of success per run, up to a factor log log r.</td></tr>
+<tr><td class="tf">simon(O)</td><td class="tf">spread O.bits, had on each qubit, read_all</td><td>Collect n − 1 independent equations and solve them mod 2. Check: f(x) = f(x ⊕ s).</td><td class="tf">verified, spent</td><td>Expected number of runs of order n.</td></tr>
+<tr><td class="tf">bv(O)</td><td class="tf">spread mark(O), had on each qubit, read_all</td><td>One run. Check: f on the n basis inputs.</td><td class="tf">verified</td><td>One oracle call, under the promise f(x) = s·x.</td></tr>
+<tr><td class="tf">collision(O)</td><td class="tf">grover over a Seal built from a table of N<sup>1/3</sup> values</td><td>Build the table, then search. Check: f(x) = f(y), x ≠ y.</td><td class="tf">verified, spent</td><td>q of order N<sup>1/3</sup> for a two-to-one f.</td></tr>
+<tr><td class="tf">mean(A,H,shots)</td><td class="tf">A M(P_j)</td><td>Terms grouped by commutation; shots shared among the groups.</td><td class="tf">estimate</td><td>The standard error of the shots.</td></tr>
+<tr><td class="tf">vqe(A(θ),H)</td><td class="tf">the task mean</td><td>A classical optimizer over the angles θ.</td><td class="tf">estimate</td><td>An upper estimate of the ground energy, by the variational principle.</td></tr>
+<tr><td class="tf">drift(H,t,N)</td><td class="tf">N letters R(P_j, λt/N), then a readout</td><td>Each j drawn with probability |c_j|/λ, fresh for every run.</td><td class="tf">estimate</td><td>Error at most 2λ²t²/N, λ = Σ|c_j|.</td></tr>
+<tr><td class="tf">ground(H,cut)</td><td class="tf">amplify(A,O,r), read_all, parity</td><td>Rerun until the check accepts. Check: O(m) = 1 and the symmetry parities hold.</td><td class="tf">verified, spent</td><td>The energy readout lies below the cut and in the chosen symmetry sector.</td></tr>
+</table>
+<p>The mean of an observable H = Σ c_j P_j after a text A, as a task:</p>
+<pre class="code">task mean(A, H, shots) -&gt; E : estimate
+    E = 0
+    for (c, P) in H:
+        s = 0
+        repeat shots times:
+            b = (A M(P))               # the phrase: prepare, then ask P
+            s = s + (-1)^b
+        E = E + c * s / shots
+    return E estimate ± stderr(H, shots)</pre>
+<p>The text gives the meaning. An implementation groups terms that commute and reads them in one run.</p>
 
 <!-- section -->
 <h1>6. The oracle</h1>
@@ -171,6 +234,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <tr><td><b>Ancillas</b></td><td>Qubits allocated by lift and by compiled words such as zero_mark.</td></tr>
 <tr><td><b>q</b></td><td>The number of oracle calls in one run of a phrase.</td></tr>
 <tr><td><b>c(O)</b></td><td>Letters and ancillas of one oracle call, reported by lift separately from q, together with the kind of lift. The price of the oracle in a phrase is q · c(O).</td></tr>
+<tr><td><b>Runs</b></td><td>For a task: the expected and the largest number of runs of its phrases, and with them the expected and the largest q.</td></tr>
 </table>
 <p>A conforming implementation reports these quantities for a program before it is run.</p>
 
@@ -185,4 +249,14 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <tr><td>4</td><td><b>Inverse</b></td><td>inv(W) for turning words, made of R alone.</td></tr>
 <tr><td>5</td><td><b>Reuse</b></td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr>
 </table>
+<p>A procedure enters the vocabulary as a task when it has all five properties.</p>
+<table class="t">
+<tr><th style="width:6%">#</th><th style="width:18%">Property</th><th>Content</th></tr>
+<tr><td>1</td><td><b>Classical statement</b></td><td>The problem and its answer are classical data: the task takes Seals, numbers and sizes and returns a value that a CPU holds.</td></tr>
+<tr><td>2</td><td><b>Phrases</b></td><td>Each quantum step is a named phrase, a valid asking text with its own cost.</td></tr>
+<tr><td>3</td><td><b>Schedule</b></td><td>The rule that picks the next run is computable on the CPU from the bits already returned, in time polynomial in their length.</td></tr>
+<tr><td>4</td><td><b>Verdict</b></td><td>Every return carries a kind. <span class="tf">verified</span> follows a check on the CPU; <span class="tf">estimate</span> carries its error bar.</td></tr>
+<tr><td>5</td><td><b>Guarantee</b></td><td>A stated probability of success, and a budget in oracle calls q and in runs as a function of size.</td></tr>
+</table>
+<p>Meaning is fixed at every level by what the level returns. A word is fixed by its action, with its exact phase. A task is fixed by its guarantee.</p>
 <div class="rule"><b>Postulate of the script.</b> Every element of the text form has one sign in the <a href="/script/">script</a>, drawn from the signs of its expansion. The script and the text form say the same thing.</div>

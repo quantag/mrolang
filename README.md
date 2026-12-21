@@ -2,7 +2,7 @@
 
 Source of [mrolang.org](https://mrolang.org): the MR(O) language, its script and the Algorithm Book.
 
-MR(O) is a hierarchical language for quantum algorithms. Two letters, measurement **M(P)** and rotation **R(P,t)** about a Pauli string, grow into syllables, words and phrases. **O** lifts a classical CPU function to a quantum oracle.
+MR(O) is a hierarchical language for quantum algorithms. Two letters, measurement **M(P)** and rotation **R(P,t)** about a Pauli string, grow into syllables, words, phrases and tasks. **O** lifts a classical CPU function to a quantum oracle.
 
 ## Layout
 

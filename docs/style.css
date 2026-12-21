@@ -116,7 +116,8 @@ pre.code{background:#efe6d2;border-left:3px solid var(--red);margin:10px 0;paddi
 .rn{font-family:var(--sc);font-weight:600;font-size:28px;color:var(--red);min-width:30px}
 .rname{font-family:var(--sc);font-weight:600;font-size:28px}
 .aka{font-style:italic;color:var(--soft)}
-.calls{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:1px 8px}
+.lvl{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1px 8px}
+.calls{margin-left:8px;font-family:var(--mono);font-size:13px;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:1px 8px}
 .task{font-style:italic;margin:4px 0 8px}
 .rc{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
 .why{font-size:18px}
