@@ -4,7 +4,7 @@
 
 Content fragments live in site/content/*.html; the glyphs of the script are
 drawn by site/glyphs.py. Output is plain HTML + CSS, served by GitHub Pages
-by .github/workflows/deploy-site.yml (rsync over SSH to the web server).
+by the deploy workflow in quantag/qnative (rsync over SSH).
 """
 import datetime
 import html

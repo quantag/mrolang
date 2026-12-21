@@ -12,7 +12,7 @@ MR(O) is a hierarchical language for quantum algorithms. Two letters, measuremen
 | `site/glyphs.py` | Glyph engine of the script (Fall, Turn, Seal and marks, as SVG) |
 | `site/build.py` | Builds the static site into `docs/` |
 | `site/style.css`, `site/fonts/` | Style; EB Garamond and Cormorant SC (SIL Open Font License) |
-| `docs/` | Built site; every push to `main` that changes it is uploaded to the server by `.github/workflows/deploy-site.yml` |
+| `docs/` | Built site, uploaded to the web server (see Deploy) |
 
 ## Build
 
@@ -24,4 +24,4 @@ The build writes `docs/` with `robots.txt`, `sitemap.xml`, `404.html` and the pa
 
 ## Deploy
 
-The workflow copies `docs/` with rsync over SSH. Repository (or organization) secrets: `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, and `MROLANG_DEPLOY_PATH` (the document root of mrolang.org on the server). The web server should serve `404.html` for missing pages.
+The site is uploaded to the web server by the workflow `deploy-mrolang.yml` in `quantag/qnative`, which already holds the SSH secrets of the server. It checks out `docs/` of this repository and copies it with rsync over SSH. It runs every three hours and by hand (Actions → Deploy mrolang.org → Run workflow). The web server should serve `404.html` for missing pages.
