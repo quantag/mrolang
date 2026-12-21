@@ -171,7 +171,7 @@ ORG = {'@type': 'Organization', 'name': 'Quantag IT Solutions GmbH', 'url': 'htt
 def home():
     letters = [
         (M('Z'), 'Fall', 'M(P)', 'Measurement',
-         'Returns one bit and collapses the state onto the eigenspace of the Pauli string P that matches it. Nothing climbs back up.'),
+         'Returns one bit and collapses the state onto the eigenspace of the Pauli string P that matches it.'),
         (R('Z', 'pts', 1), 'Turn', 'R(P,t) = exp(−itP)',
          'Rotation', 'Closed evolution. Shifts the +1 and −1 eigenspaces of P by opposite phases. Reversible; coherence survives.'),
         (O(), 'Seal', 'O = lift(f)', 'The classical rule',
@@ -226,7 +226,7 @@ def home():
 <pre class="code">qubits a, b            # fresh: |00&gt;
 x = M(XX)              # do they agree along X?
 if x: R(ZI, pi/2)      # turn the sign back</pre>
-<p>|00⟩ already answers ZZ = +1. XX commutes with ZZ, so asking it lands on a common eigenstate of both: the pair (|00⟩ + |11⟩)/√2. No rotation creates the entanglement. It is born from a single measurement under a tie: the question itself binds the two qubits.</p>
+<p>|00⟩ already answers ZZ = +1. XX commutes with ZZ, so asking it lands on a common eigenstate of both: the pair (|00⟩ + |11⟩)/√2. The entanglement is born from a single measurement under a tie: the question itself binds the two qubits.</p>
 </section>
 
 <section class="sec">
@@ -321,8 +321,8 @@ def page_spec():
 
 
 def page_404():
-    body = '<section class="sec"><p>This page does not exist. The alphabet starts <a href="/">here</a>.</p></section>'
-    t = layout('404.html', 'Not found', 'Page not found.', 'Not found', 'MR(O) LANG', body)
+    body = '<section class="sec"><p>The alphabet starts <a href="/">here</a>.</p></section>'
+    t = layout('404.html', '404', 'Page 404.', '404', 'MR(O) LANG', body)
     return t.replace('<link rel="canonical" href="https://mrolang.org/404.html">', '<meta name="robots" content="noindex">')
 
 

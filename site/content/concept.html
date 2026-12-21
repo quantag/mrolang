@@ -11,7 +11,7 @@
 <div class="box"><b>Result 0 &nbsp;/&nbsp; probability |α|²</b><br>For |ψ⟩ = α|0⟩ + β|1⟩, M(Z) leaves |0⟩. An immediate second M(Z) gives 0 with certainty.</div>
 <div class="box" style="background:#f7f2e7"><b>Result 1 &nbsp;/&nbsp; probability |β|²</b><br>M(Z) leaves |1⟩. An immediate second M(Z) gives 1 with certainty.</div></div>
 <p>Rotations about Pauli strings of weight one and two generate every unitary, and measurement adds every readout and feedback. So any quantum algorithm can be written with M and R alone. A fresh qubit starts in |0⟩, and a measured bit may control a later letter.</p>
-<p>The price is length. Even a short algorithm becomes thousands of letters, and the patterns that make it work disappear in the sequence. We therefore group letters into larger units, level by level, as a language groups sounds into syllables, words and phrases.</p>
+<p>The price is length. Even a short algorithm becomes thousands of letters, and the patterns that make it work hide in the sequence. We therefore group letters into larger units, level by level, as a language groups sounds into syllables, words and phrases.</p>
 <div class="grid2">
 <div class="box"><b>Time order.</b> “A B” applies A first, then B. inv(A) runs the letters of A backwards with negated angles. W<sup>r</sup> repeats W.</div>
 <div class="box"><b>Qubits and phases.</b> In a string such as ZX the first symbol acts on the first qubit. ≃ means equal up to a global phase.</div></div>
@@ -162,7 +162,7 @@
 <tr><td class="k">mark</td><td class="m">R(Z,π/2)</td><td>≃ Z. Reverses the relative sign of |1⟩.</td></tr>
 <tr><td class="k">link(t)</td><td class="m">R(IX,t/2) R(ZX,−t/2)</td><td>= exp(−it |1⟩⟨1| ⊗ X). Rotates the second qubit only when the first is 1. CNOT ≃ link(π/2) R(ZI,π/4).</td></tr>
 <tr><td class="k">read</td><td class="m">M(Z)</td><td>Reads one bit.</td></tr>
-<tr><td class="k">check</td><td class="m">M(ZZ)</td><td>Reads the parity of two bits and nothing else.</td></tr>
+<tr><td class="k">check</td><td class="m">M(ZZ)</td><td>Reads only the parity of two bits.</td></tr>
 <tr><td class="k">had</td><td class="m">mark mix</td><td>≃ Hadamard.</td></tr></table>
 <p>Syllables act on one or two qubits. Algorithms act on registers, so the next level names patterns that repeat across a register.</p>
 <h2>Next level — Words</h2>
@@ -185,7 +185,7 @@
 <h2>Next level — Phrases</h2>
 <p><b>Rule.</b> A phrase composes words with the grammar: sequence, power, loop, classical if. It ends in measurement and returns classical data.</p>
 <table class="t"><tr><th style="width:17%">Phrase</th><th style="width:45%">Formula over words</th><th>Task</th></tr>
-<tr><td class="k">correct₃</td><td class="m">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0) R(XII,π/2); (1,1) R(IXI,π/2); (0,1) R(IIX,π/2)</td><td>Locate and undo one bit flip without reading the data.</td></tr>
+<tr><td class="k">correct₃</td><td class="m">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0) R(XII,π/2); (1,1) R(IXI,π/2); (0,1) R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden.</td></tr>
 <tr><td class="k">grover(O,r)</td><td class="m">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1.</td></tr>
 <tr><td class="k">qpe(U,k)</td><td class="m">spread(k), for j: ctrl(a_j, U^(2^j)), iqft(k), read_all(k)</td><td>Read an eigenphase of U into k bits.</td></tr>
 <tr><td class="k">amplify(A,O,r)</td><td class="m">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. grover is amplify with A = spread.</td></tr></table>
@@ -195,11 +195,11 @@
 <tr><td>1</td><td class="k">Expansion</td><td>A finite expansion into existing letters, syllables and words for every admissible size.</td></tr>
 <tr><td>2</td><td class="k">Action</td><td>A closed form of what it does: a unitary, or a measurement with its outcomes.</td></tr>
 <tr><td>3</td><td class="k">Cost</td><td>Letter count, largest Pauli weight and ancillas, as functions of size.</td></tr>
-<tr><td>4</td><td class="k">Inverse</td><td>inv(W) for unitary words. A word containing M has none and cannot stand inside ctrl or reflect.</td></tr>
+<tr><td>4</td><td class="k">Inverse</td><td>inv(W) for unitary words. Only unitary words, built from R alone, stand inside ctrl or reflect.</td></tr>
 <tr><td>5</td><td class="k">Reuse</td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr></table>
 <p>Because every element expands into letters, every program has one cost model: a count of R and M letters with their Pauli weights.</p>
 <h2>From the language to the problem</h2>
-<p>Every element so far is built from M and R and knows nothing about a particular problem. Algorithms also need problem knowledge: which answers are good, which energies are low enough. In MR that knowledge enters through one element, O.</p>
+<p>Every element so far is built from M and R and is universal across problems. Algorithms also need problem knowledge: which answers are good, which energies are low enough. In MR that knowledge enters through one element, O.</p>
 
 <!-- section -->
 
@@ -301,9 +301,9 @@ for j in range(9):
 word A = hf spread(ph)
          for j in 0..8: ctrl(ph[j], U^(2^j))
          iqft(ph)</pre></div>
-<table class="t"><tr><th style="width:30%">What disappears</th><th>Why</th></tr>
+<table class="t"><tr><th style="width:30%">What the language carries</th><th>Why</th></tr>
 <tr><td class="k">Basis changes and CNOT ladders</td><td>A Pauli rotation is a letter of MR. The 13-line helper that builds exp(−iθP) from single-qubit gates is the definition of R(P,θ).</td></tr>
-<tr><td class="k">Controlled gates</td><td>Control is a rule of the language: ctrl turns each R(P,t) into R(P,t/2) R(Z_cP,−t/2). No separate controlled gate set.</td></tr>
+<tr><td class="k">Controlled gates</td><td>Control is a rule of the language: ctrl turns each R(P,t) into R(P,t/2) R(Z_cP,−t/2).</td></tr>
 <tr><td class="k">Trotter bookkeeping</td><td>evolve is a word with its expansion and cost; the half steps and their order are part of its definition.</td></tr>
 <tr><td class="k">Fourier transform</td><td>iqft is a word; swaps become a relabeling.</td></tr></table>
 <p>One second-order step per τ shifts the ground energy by 0.37 mHa, a hundredth of a bin.</p>
@@ -312,7 +312,7 @@ word A = hf spread(ph)
 <!-- section -->
 
 <h2 style="margin-top:6px">Step 3 — Mark the low energies</h2>
-<p>The rule is simple to state: the energy encoded in the readout lies below −2.5 Ha. On a QPU the rule must act on a superposition of readouts without measuring them, so it has to become a reversible circuit.</p>
+<p>The rule is simple to state: the energy encoded in the readout lies below −2.5 Ha. On a QPU the rule must act coherently on a superposition of readouts, so it has to become a reversible circuit.</p>
 <div class="codewrap"><div class="clabel">PYTHON / EXPLICIT CIRCUIT</div><pre class="code"># below -2.5 Ha  &lt;=&gt;  19 &lt;= m &lt;= 255, solved by hand from E(m)
 K = 256 - 19                         # compare m with 19 via the carry of m + 237
 def carry(q, i, a, b, out):          # out ^= carry bit i, self-inverse
@@ -334,7 +334,7 @@ def oracle(q, m, c, y):
 
 # CPU check: 512 calls, 237 marked
 # c(O): 15 Toffoli, 7 ancillas</pre></div></div></div>
-<table class="t"><tr><th style="width:30%">What disappears</th><th>Why</th></tr>
+<table class="t"><tr><th style="width:30%">What the language carries</th><th>Why</th></tr>
 <tr><td class="k">Hand-derived constant</td><td>The explicit circuit needs 19 ≤ m ≤ 255, derived by hand from the energy formula. In MR(O) the rule is written in energy units and the CPU evaluates it.</td></tr>
 <tr><td class="k">Reversible logic</td><td>Carry chain, OR through negations, uncomputation and ancilla management are generated by lift.</td></tr>
 <tr><td class="k">Debugging a circuit</td><td>below_cut is ordinary code and is debugged with the usual CPU tools. lift evaluates it on every input while it builds the oracle.</td></tr></table>
@@ -342,7 +342,7 @@ def oracle(q, m, c, y):
 <!-- section -->
 
 <h2 style="margin-top:6px">Step 4 — Amplify the marked part</h2>
-<p>Let A be steps 1 and 2 without readout. One round of amplitude amplification applies A, marks, reflects about A|0⟩ and applies A again.</p>
+<p>Let A be steps 1 and 2, up to the readout. One round of amplitude amplification applies A, marks, reflects about A|0⟩ and applies A again.</p>
 <div class="stack"><div><div class="codewrap"><div class="clabel">PYTHON / EXPLICIT CIRCUIT</div><pre class="code">A_circ = build_A()                    # steps 1 and 2 as one circuit
 q.compose(A_circ, inplace=True)
 q.x(y); q.h(y)                        # kickback qubit in |-&gt;
@@ -355,8 +355,8 @@ q.h(allq[-1]); q.x(allq)
 q.compose(A_circ, inplace=True)</pre></div></div><div><div class="codewrap"><div class="clabel">MR(O)</div><pre class="code">amplify(A, O, 1)
 
 # = A mark(O) inv(A) zero_mark A</pre></div></div></div>
-<table class="t"><tr><th style="width:30%">What disappears</th><th>Why</th></tr>
-<tr><td class="k">Kickback qubit</td><td>mark(O) is the phase form of O; no auxiliary qubit in |−⟩ is needed.</td></tr>
+<table class="t"><tr><th style="width:30%">What the language carries</th><th>Why</th></tr>
+<tr><td class="k">Kickback qubit</td><td>mark(O) is the phase form of O and acts on the register alone.</td></tr>
 <tr><td class="k">Inverse circuit</td><td>inv(A) follows from the letters of A.</td></tr>
 <tr><td class="k">Reflection about zero</td><td>The X–H–multi-controlled-X–H–X pattern is the word zero_mark; with A it forms reflect(A).</td></tr>
 <tr><td class="k">The round itself</td><td>A, mark, reflect is the phrase amplify. The same phrase with A = spread is Grover's search.</td></tr></table>
@@ -376,7 +376,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></div></div></div>
 <!-- section -->
 
 <h2 style="margin-top:6px">What the program returns</h2>
-<p>A single run of qpe, without the oracle, gives this readout distribution:</p>
+<p>A single run of plain qpe gives this readout distribution:</p>
 <div class="fig"><svg viewBox="0 0 640 202" style="width:100%" font-family="DejaVu Sans">
 <line x1="40" x2="630" y1="170" y2="170" stroke="#3c3127"/><line x1="40.0" x2="40.0" y1="170" y2="174" stroke="#3c3127"/><text x="40.0" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-3.0</text><line x1="116.1" x2="116.1" y1="170" y2="174" stroke="#3c3127"/><text x="116.1" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-2.8</text><line x1="192.3" x2="192.3" y1="170" y2="174" stroke="#3c3127"/><text x="192.3" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-2.6</text><line x1="268.4" x2="268.4" y1="170" y2="174" stroke="#3c3127"/><text x="268.4" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-2.4</text><line x1="344.5" x2="344.5" y1="170" y2="174" stroke="#3c3127"/><text x="344.5" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-2.2</text><line x1="420.6" x2="420.6" y1="170" y2="174" stroke="#3c3127"/><text x="420.6" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-2.0</text><line x1="496.8" x2="496.8" y1="170" y2="174" stroke="#3c3127"/><text x="496.8" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-1.8</text><line x1="572.9" x2="572.9" y1="170" y2="174" stroke="#3c3127"/><text x="572.9" y="185" font-size="9" text-anchor="middle" fill="#3c3127">-1.6</text><rect x="55.0" y="169.7" width="15.2" height="0.3" fill="#5a4a2e"/><rect x="72.9" y="169.4" width="15.2" height="0.6" fill="#5a4a2e"/><rect x="90.8" y="167.0" width="15.2" height="3.0" fill="#5a4a2e"/><rect x="108.6" y="105.9" width="15.2" height="64.1" fill="#5a4a2e"/><text x="116.2" y="100.9" font-size="9" text-anchor="middle" fill="#3c3127">17.9%</text><rect x="126.5" y="168.5" width="15.2" height="1.5" fill="#5a4a2e"/><rect x="144.4" y="169.5" width="15.2" height="0.5" fill="#5a4a2e"/><rect x="162.2" y="169.7" width="15.2" height="0.3" fill="#5a4a2e"/><rect x="180.1" y="169.8" width="15.2" height="0.2" fill="#5a4a2e"/><rect x="198.0" y="169.8" width="15.2" height="0.2" fill="#5a4a2e"/><rect x="215.8" y="169.8" width="15.2" height="0.2" fill="#5a4a2e"/><rect x="233.7" y="169.7" width="15.2" height="0.3" fill="#c9bb9f"/><rect x="251.6" y="169.6" width="15.2" height="0.4" fill="#c9bb9f"/><rect x="269.5" y="169.3" width="15.2" height="0.7" fill="#c9bb9f"/><rect x="287.3" y="168.3" width="15.2" height="1.7" fill="#c9bb9f"/><rect x="305.2" y="160.6" width="15.2" height="9.4" fill="#c9bb9f"/><rect x="323.1" y="31.7" width="15.2" height="138.3" fill="#c9bb9f"/><text x="330.6" y="26.7" font-size="9" text-anchor="middle" fill="#3c3127">38.7%</text><rect x="340.9" y="166.5" width="15.2" height="3.5" fill="#c9bb9f"/><rect x="358.8" y="168.7" width="15.2" height="1.3" fill="#c9bb9f"/><rect x="376.7" y="167.4" width="15.2" height="2.6" fill="#c9bb9f"/><rect x="394.5" y="168.8" width="15.2" height="1.2" fill="#c9bb9f"/><rect x="412.4" y="169.3" width="15.2" height="0.7" fill="#c9bb9f"/><rect x="430.3" y="169.6" width="15.2" height="0.4" fill="#c9bb9f"/><rect x="448.1" y="169.6" width="15.2" height="0.4" fill="#c9bb9f"/><rect x="466.0" y="169.4" width="15.2" height="0.6" fill="#c9bb9f"/><rect x="483.9" y="168.9" width="15.2" height="1.1" fill="#c9bb9f"/><rect x="501.7" y="164.1" width="15.2" height="5.9" fill="#c9bb9f"/><rect x="519.6" y="147.1" width="15.2" height="22.9" fill="#c9bb9f"/><text x="527.2" y="142.1" font-size="9" text-anchor="middle" fill="#3c3127">6.4%</text><rect x="537.5" y="134.9" width="15.2" height="35.1" fill="#c9bb9f"/><text x="545.0" y="129.9" font-size="9" text-anchor="middle" fill="#3c3127">9.8%</text><rect x="555.3" y="161.2" width="15.2" height="8.8" fill="#c9bb9f"/><rect x="573.2" y="145.7" width="15.2" height="24.3" fill="#c9bb9f"/><text x="580.8" y="140.7" font-size="9" text-anchor="middle" fill="#3c3127">6.8%</text><rect x="591.1" y="168.1" width="15.2" height="1.9" fill="#c9bb9f"/><rect x="608.9" y="169.2" width="15.2" height="0.8" fill="#c9bb9f"/>
 <line x1="230.3" x2="230.3" y1="12" y2="170" stroke="#a3311b" stroke-dasharray="4 3"/>
@@ -405,7 +405,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></div></div></div>
 <table class="t"><tr><th style="width:26%">Step</th><th style="width:13%">Explicit lines</th><th style="width:13%">MR(O) lines</th><th>What carries the difference</th></tr>
 <tr><td class="k">1 · Prepare the guess</td><td class="m">4</td><td class="m">2</td><td>registers declared by the problem only</td></tr><tr><td class="k">2 · Phase estimation</td><td class="m">26</td><td class="m">4</td><td>R(P,t) is a letter; ctrl, evolve, iqft are words</td></tr><tr><td class="k">3 · Oracle</td><td class="m">11</td><td class="m">6</td><td>the rule stays CPU code; lift makes it reversible</td></tr><tr><td class="k">4 · Amplification</td><td class="m">10</td><td class="m">1</td><td>one phrase; inverse and reflection follow from the words</td></tr><tr><td class="k">5 · Readout and symmetry</td><td class="m">5</td><td class="m">4</td><td>parity is one letter M(Z_S)</td></tr>
 <tr><td class="k">Total</td><td class="m"><b>56</b></td><td class="m"><b>17</b></td><td>MR(O) count includes the 5 lines of C for the rule</td></tr></table>
-<p class="muted">Lines of code without comments and blank lines, from the listings in this example.</p>
+<p class="muted">Lines of code, statements only, from the listings in this example.</p>
 <h2>The whole program in MR(O)</h2>
 <div class="codewrap"><div class="clabel">MR(O) / GROUND STATE OF H6</div><pre class="code">qubits sys 12, ph 9
 O = lift(below_cut, bits = 9)               # the rule, from the CPU
@@ -420,7 +420,7 @@ n  = parity(sys);  up = parity(sys[0,2,4,6,8,10])
 if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></div>
 <h2>Where the simplicity comes from</h2>
 <div class="grid2">
-<div class="box"><b>Physics as letters.</b> The Hamiltonian is a sum of Pauli strings, and so are its evolution, its symmetries and its readout. In MR each of them is one letter or one word, with no translation into a gate set.</div>
+<div class="box"><b>Physics as letters.</b> The Hamiltonian is a sum of Pauli strings, and so are its evolution, its symmetries and its readout. In MR each of them is directly one letter or one word.</div>
 <div class="box"><b>Patterns as words.</b> Phase estimation and amplification are named once, with expansion and cost, and reused. The search step here is the same phrase as Grover's search.</div>
 <div class="box"><b>Problem as code.</b> The only problem-specific logic, “energy below −2.5 Ha”, stays a CPU function. lift checks it and makes it coherent.</div>
 <div class="box"><b>Cost in one unit.</b> Each step reports letters and oracle calls, so the size of the algorithm is known from the program text.</div></div>
