@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification · MR(O) lang</title>
+<meta name="description" content="Specification of the MR(O) language: text form, grammar, letters, syllables, words and phrases with normative expansions, the oracle contract and the cost model.">
+<link rel="canonical" href="https://mrolang.org/spec/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MR(O) lang">
+<meta property="og:title" content="Specification">
+<meta property="og:description" content="Specification of the MR(O) language: text form, grammar, letters, syllables, words and phrases with normative expansions, the oracle contract and the cost model.">
+<meta property="og:url" content="https://mrolang.org/spec/">
+<meta property="og:image" content="https://mrolang.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Specification">
+<meta name="twitter:description" content="Specification of the MR(O) language: text form, grammar, letters, syllables, words and phrases with normative expansions, the oracle contract and the cost model.">
+<meta name="twitter:image" content="https://mrolang.org/og.png">
+<link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MR(O) language specification", "description": "Specification of the MR(O) language: text form, grammar, letters, syllables, words and phrases with normative expansions, the oracle contract and the cost model.", "url": "https://mrolang.org/spec/", "inLanguage": "en", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com"}, "publisher": {"@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com"}, "about": {"@type": "ComputerLanguage", "name": "MR(O)"}, "image": "https://mrolang.org/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="MR(O) lang home"><svg class="gl " xmlns="http://www.w3.org/2000/svg" width="55.1" height="20.4" viewBox="0 40 324.0 120"><g transform="translate(0.0,0)"><path d="M24.0 88 L48.0 146 L72.0 88" fill="none" stroke="#1e1a15" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21.0" y1="146.0" x2="75.0" y2="146.0" stroke="#1e1a15" stroke-width="5.2" stroke-linecap="round" /></g><g transform="translate(114.0,0)"><path d="M69.6 95.2 A30 30 0 1 0 69.6 136.8" fill="none" stroke="#1e1a15" stroke-width="5.2" stroke-linecap="round"/><line x1="69.6" y1="136.8" x2="66.9" y2="147.5" stroke="#1e1a15" stroke-width="4.0" stroke-linecap="round" /><line x1="69.6" y1="136.8" x2="59.0" y2="139.9" stroke="#1e1a15" stroke-width="4.0" stroke-linecap="round" /></g><g transform="translate(228.0,0)"><circle cx="48.0" cy="116.0" r="30" fill="none" stroke="#a3311b" stroke-width="6.0"/></g></svg><span>MR(O)</span></a>
+<nav class="menu"><a href="/script/"><span class="nl">The Script</span><span class="ns">Script</span></a><a href="/book/"><span class="nl">Book of Quantum Wisdom</span><span class="ns">Book</span></a><a href="/concept/"><span class="nl">Concept</span><span class="ns">Concept</span></a><a href="/spec/" class="on"><span class="nl">Specification</span><span class="ns">Spec</span></a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kicker">MR(O) LANG · LANGUAGE 0.9</div>
+<h1>Specification</h1>
+<p class="lead">The normative definition of MR(O): what a program is, what each element means, and what it costs.</p>
+
+</div></div>
+<div class="wrap with-toc">
+<nav class="toc" aria-label="Contents"><div class="toc-h">Contents</div><a href="#1-programs">1. Programs</a><a href="#2-the-letters">2. The letters</a><a href="#3-text-form">3. Text form</a><a href="#4-grammar-of-composition">4. Grammar of composition</a><a href="#5-the-vocabulary">5. The vocabulary</a><a href="#6-the-oracle">6. The oracle</a><a href="#7-cost-model">7. Cost model</a><a href="#8-the-growth-rule">8. The growth rule</a></nav>
+<article class="content">
+<section class="sec"><h2 id="1-programs"><a class="anchor" href="#1-programs">1. Programs</a></h2>
+<p>An MR(O) program acts on named registers of qubits and on classical bits. It is a sequence of statements read from top to bottom. Every quantum statement expands, through a finite chain of definitions, into the two letters M and R; problem knowledge enters only through oracles O.</p>
+<table class="t">
+<tr><th style="width:26%">Term</th><th>Definition</th></tr>
+<tr><td><b>Qubit</b></td><td>A fresh qubit starts in |0⟩. Qubits are named by register and index, <span class="tf">sys[3]</span>, or by a bare name for a register of size one.</td></tr>
+<tr><td><b>Pauli string</b></td><td>A word over I, X, Y, Z. The first symbol acts on the first qubit of the target list. <span class="tf">Z_S</span> is Z on every qubit of the set S and I elsewhere.</td></tr>
+<tr><td><b>Bit</b></td><td>A classical value 0 or 1 returned by M. Bits are named by assignment and may control later statements.</td></tr>
+<tr><td><b>Time order</b></td><td><span class="tf">A B</span> applies A first, then B.</td></tr>
+<tr><td><b>Equivalence</b></td><td>≃ is equality up to a global phase. A compiler may emit any sequence of letters with the same action up to a global phase.</td></tr>
+</table></section>
+<section class="sec"><h2 id="2-the-letters"><a class="anchor" href="#2-the-letters">2. The letters</a></h2>
+<p>The base level consists of two letters and one element from outside.</p>
+<table class="t">
+<tr><th style="width:18%">Letter</th><th style="width:38%">Definition</th><th>Rules</th></tr>
+<tr><td class="tf">R(P, t)</td><td>exp(−itP) for a Pauli string P and a real angle t.</td><td>Unitary. inv(R(P,t)) = R(P,−t). R(P,π/2) ≃ P.</td></tr>
+<tr><td class="tf">M(P)</td><td>Returns b ∈ {0,1} with probability ‖Π_b ψ‖², Π_b = (I + (−1)<sup>b</sup>P)/2, and leaves Π_b ψ, normalized.</td><td>Not invertible. A statement that contains M has no inverse and cannot stand inside ctrl or reflect.</td></tr>
+<tr><td class="tf">O = lift(f, bits = n)</td><td>An oracle for a classical function f : {0,1}<sup>n</sup> → {0,1}, given as machine code for the CPU.</td><td>Defined in section 6. Used through its phase form mark(O) and its bit form O.bit(y).</td></tr>
+</table>
+<div class="rule"><b>Postulate of completeness.</b> Rotations about Pauli strings of weight one and two generate every unitary, and M adds every readout and feedback. Every quantum algorithm is a sequence of M and R, with O supplying knowledge of the problem.</div></section>
+<section class="sec"><h2 id="3-text-form"><a class="anchor" href="#3-text-form">3. Text form</a></h2>
+<p>The grammar of the text form, in EBNF. Whitespace separates tokens; a line break ends a statement unless the next line is indented, which continues it. <span class="tf">#</span> starts a comment to the end of the line.</p>
+<pre class="code">program    = { statement } ;
+statement  = qubits | oracle | worddef | assign | if | for | seq ;
+
+qubits     = "qubits" reg { "," reg } ;
+reg        = name [ int ] ;
+oracle     = name "=" "lift" "(" name "," "bits" "=" int ")" ;
+worddef    = "word" name "=" seq ;
+assign     = name "=" ( measure | call ) { ";" assign } ;
+
+seq        = item { item } ;
+item       = letter | call | inv | power | ctrlitem | group ;
+letter     = rot | measure ;
+rot        = "R" "(" pauli "," angle ")" [ "on" targets ] ;
+measure    = "M" "(" pauli ")" [ "on" targets ] ;
+call       = name [ "(" args ")" ] [ "on" targets ] ;
+inv        = "inv" "(" seq ")" ;
+power      = item "^" expr ;
+ctrlitem   = "ctrl" "(" target "," seq ")" ;
+group      = "(" seq ")" ;
+
+if         = "if" cond ":" seq ;
+for        = "for" name ( "in" range | ":" ) seq ;
+cond       = bits | "(" bits { "," bits } ")" "=" "(" bits { "," bits } ")"
+           | cond "and" cond | name "(" name ")" ;
+
+pauli      = ( "I" | "X" | "Y" | "Z" ) { "I" | "X" | "Y" | "Z" } | "Z_" set ;
+angle      = expr ;                      (* pi, numerals, names, + - * / ^ *)
+targets    = target | name "[" range "]" | name "[" int { "," int } "]" ;
+target     = name [ "[" int "]" ] ;
+range      = expr ".." expr ;</pre>
+<p>Example, a complete program:</p>
+<pre class="code">qubits sys 12, ph 9
+O = lift(below_cut, bits = 9)               # the rule, from the CPU
+word hf = R(X,pi/2) on sys[0..5]            # the guess
+word U  = evolve(H - cI, tau, 1)            # the molecule
+word A  = hf spread(ph)
+          for j in 0..8: ctrl(ph[j], U^(2^j))
+          iqft(ph)
+amplify(A, O, 1)                            # interference does the search
+m  = read_all(ph)
+n  = parity(sys);  up = parity(sys[0,2,4,6,8,10])
+if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
+<section class="sec"><h2 id="4-grammar-of-composition"><a class="anchor" href="#4-grammar-of-composition">4. Grammar of composition</a></h2>
+<table class="t">
+<tr><th style="width:24%">Form</th><th>Meaning</th></tr>
+<tr><td class="tf">A B</td><td>Sequence: A, then B.</td></tr>
+<tr><td class="tf">W^r</td><td>W repeated r times.</td></tr>
+<tr><td class="tf">inv(W)</td><td>The letters of W in reverse order with negated angles. Defined only when W contains no M.</td></tr>
+<tr><td class="tf">ctrl(c, W)</td><td>Each R(P,t) in W becomes R(P,t/2) R(Z<sub>c</sub>P,−t/2). W runs only where qubit c is 1. Defined only when W contains no M.</td></tr>
+<tr><td class="tf">for j in a..b: W</td><td>Unrolls W once per value of j, in order. <span class="tf">for i:</span> runs over every qubit of the register in use.</td></tr>
+<tr><td class="tf">if b: W</td><td>W runs when the classical bit b is 1. Information flows forward only.</td></tr>
+<tr><td class="tf">word N = W</td><td>Binds the name N to W. A local definition is visible to the rest of the program.</td></tr>
+</table>
+<p>Host loops, such as an optimizer over angles, sit outside the program. A phrase runs to its end and returns classical data to the host.</p></section>
+<section class="sec"><h2 id="5-the-vocabulary"><a class="anchor" href="#5-the-vocabulary">5. The vocabulary</a></h2>
+<p>Every element has a normative expansion over the level below it. The expansion is its meaning.</p>
+<h3>5.1 Syllables</h3>
+<p>A syllable is one or two letters on at most two qubits, or a measurement followed by the correction it controls.</p>
+<table class="t">
+<tr><th style="width:16%">Syllable</th><th style="width:36%">Expansion</th><th>Action</th></tr>
+<tr><td class="tf">mix</td><td class="tf">R(Y,π/4)</td><td>|0⟩ → |+⟩, |1⟩ → −|−⟩.</td></tr>
+<tr><td class="tf">mix°</td><td class="tf">M(X); if b: R(Z,π/2)</td><td>On a fresh qubit: |0⟩ → |+⟩ through a measurement.</td></tr>
+<tr><td class="tf">mark</td><td class="tf">R(Z,π/2)</td><td>≃ Z.</td></tr>
+<tr><td class="tf">link(t)</td><td class="tf">R(IX,t/2) R(ZX,−t/2)</td><td>exp(−it |1⟩⟨1| ⊗ X). CNOT ≃ link(π/2) R(ZI,π/4).</td></tr>
+<tr><td class="tf">read</td><td class="tf">M(Z)</td><td>Reads one bit.</td></tr>
+<tr><td class="tf">check</td><td class="tf">M(ZZ)</td><td>Reads the parity of two bits and nothing else.</td></tr>
+<tr><td class="tf">had</td><td class="tf">mark mix</td><td>≃ Hadamard.</td></tr>
+</table>
+<h3>5.2 Words</h3>
+<p>A word is a family of letter sequences indexed by register size or data, given by a finite expansion into syllables, letters and other words.</p>
+<table class="t">
+<tr><th style="width:18%">Word</th><th style="width:44%">Expansion</th><th>Action and cost</th></tr>
+<tr><td class="tf">spread(n)</td><td class="tf">mix₁ mix₂ … mixₙ</td><td>Equal amplitudes on a fresh register. n letters.</td></tr>
+<tr><td class="tf">read_all(n)</td><td class="tf">read₁ … readₙ</td><td>Reads every qubit. n letters.</td></tr>
+<tr><td class="tf">parity(S)</td><td class="tf">M(Z_S)</td><td>Parity of the qubits in S. One letter.</td></tr>
+<tr><td class="tf">zero_mark(n)</td><td class="tf">∏<sub>S≠∅</sub> R(Z_S, π/2ⁿ)</td><td>≃ I − 2|0…0⟩⟨0…0|. O(n) Toffoli gates with ancillas.</td></tr>
+<tr><td class="tf">reflect(A)</td><td class="tf">inv(A) zero_mark A</td><td>Reflection about A|0…0⟩.</td></tr>
+<tr><td class="tf">ctrl(c, W)</td><td class="tf">R(P,t) → R(P,t/2) R(Z_c P,−t/2)</td><td>Runs W only when qubit c is 1. Doubles the letters.</td></tr>
+<tr><td class="tf">evolve(H,τ,r)</td><td class="tf">(R(P₁,c₁δ/2) … R(P_L,c_Lδ) … R(P₁,c₁δ/2))<sup>r</sup>, δ = τ/r</td><td>≈ exp(−iHτ) for H = Σ c_j P_j. (2L − 1)·r letters.</td></tr>
+<tr><td class="tf">iqft(k)</td><td class="tf">had on each qubit; cphase(φ) = R(ZI,φ/4) R(IZ,φ/4) R(ZZ,−φ/4) between pairs</td><td>Inverse Fourier transform. 2k + 3k(k−1)/2 letters. Bit reversal is a relabeling.</td></tr>
+<tr><td class="tf">mark(O)</td><td class="tf">∏<sub>S</sub> R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩.</td></tr>
+<tr><td class="tf">O.bit(y)</td><td class="tf">∏<sub>S</sub> R(Z_S⊗I, πĉ_S/2) R(Z_S⊗X, −πĉ_S/2)</td><td>|x,y⟩ → |x, y⊕f(x)⟩.</td></tr>
+</table>
+<h3>5.3 Phrases</h3>
+<p>A phrase composes words with the grammar. It ends in measurement and returns classical data.</p>
+<table class="t">
+<tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Task</th></tr>
+<tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip without reading the data.</td></tr>
+<tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1.</td></tr>
+<tr><td class="tf">qpe(U,k)</td><td class="tf">spread(k); for j: ctrl(a_j, U^(2^j)); iqft(k); read_all(k)</td><td>Read an eigenphase of U into k bits.</td></tr>
+<tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks.</td></tr>
+</table></section>
+<section class="sec"><h2 id="6-the-oracle"><a class="anchor" href="#6-the-oracle">6. The oracle</a></h2>
+<p>An oracle is a classical function written for the CPU and lifted by the runtime to a coherent operation on the QPU.</p>
+<table class="t">
+<tr><th style="width:20%">Clause</th><th>Requirement</th></tr>
+<tr><td><b>Function</b></td><td>f : {0,1}<sup>n</sup> → {0,1}, given as machine code: C, C++, Rust, or a lambda in the host language.</td></tr>
+<tr><td><b>Promise</b></td><td>f is total on the whole domain, deterministic, free of side effects, and returns 0 or 1. A superposition queries every input at once, so the promise covers the whole domain.</td></tr>
+<tr><td><b>CPU check</b></td><td>The runtime calls the machine code on every input and stores the truth table before lifting. Larger functions are lifted from the compiler IR of the program.</td></tr>
+<tr><td><b>Phase form</b></td><td>mark(O) = ∏<sub>S</sub> R(Z_S, π ĉ_S), ĉ_S = 2<sup>−n</sup> Σ<sub>x</sub> f(x)(−1)<sup>S·x</sup>. This Walsh form is normative; the runtime emits any equivalent reversible circuit.</td></tr>
+<tr><td><b>Bit form</b></td><td>O.bit(y): |x,y⟩ → |x, y⊕f(x)⟩. link is the bit form of f(x) = x, up to a phase on the control.</td></tr>
+<tr><td><b>Several outputs</b></td><td>O.bits(x, y) for f : {0,1}<sup>n</sup> → {0,1}<sup>m</sup> is one call, written as m bit forms under a comb.</td></tr>
+<tr><td><b>Classical use</b></td><td>O(m) applied to a measured value is an ordinary CPU call.</td></tr>
+</table></section>
+<section class="sec"><h2 id="7-cost-model"><a class="anchor" href="#7-cost-model">7. Cost model</a></h2>
+<p>Because every element expands into letters, every program has one cost model.</p>
+<table class="t">
+<tr><th style="width:24%">Quantity</th><th>Definition</th></tr>
+<tr><td><b>Letters</b></td><td>The number of R and M letters after full expansion.</td></tr>
+<tr><td><b>Weight</b></td><td>The largest Pauli weight among the letters, and its distribution.</td></tr>
+<tr><td><b>Ancillas</b></td><td>Qubits allocated by lift and by compiled words such as zero_mark.</td></tr>
+<tr><td><b>q</b></td><td>The number of oracle calls in one run of a phrase.</td></tr>
+<tr><td><b>c(O)</b></td><td>Letters and ancillas of one oracle call, reported by lift separately from q.</td></tr>
+</table>
+<p>A conforming implementation reports these quantities for a program before it is run.</p></section>
+<section class="sec"><h2 id="8-the-growth-rule"><a class="anchor" href="#8-the-growth-rule">8. The growth rule</a></h2>
+<p>A pattern becomes a named element when it recurs. A new word or phrase enters the vocabulary when it has all five properties.</p>
+<table class="t">
+<tr><th style="width:6%">#</th><th style="width:18%">Property</th><th>Content</th></tr>
+<tr><td>1</td><td><b>Expansion</b></td><td>A finite expansion into existing letters, syllables and words for every admissible size.</td></tr>
+<tr><td>2</td><td><b>Action</b></td><td>A closed form of what it does: a unitary, or a measurement with its outcomes.</td></tr>
+<tr><td>3</td><td><b>Cost</b></td><td>Letter count, largest Pauli weight and ancillas, as functions of size.</td></tr>
+<tr><td>4</td><td><b>Inverse</b></td><td>inv(W) for unitary words. A word containing M has none.</td></tr>
+<tr><td>5</td><td><b>Reuse</b></td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr>
+</table>
+<div class="rule"><b>Postulate of the script.</b> Every element of the text form has one sign in the <a href="/script/">script</a>, drawn from the signs of its expansion. The script and the text form say the same thing.</div></section>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fl"><svg class="gl " xmlns="http://www.w3.org/2000/svg" width="45.4" height="16.8" viewBox="0 40 324.0 120"><g transform="translate(0.0,0)"><path d="M24.0 88 L48.0 146 L72.0 88" fill="none" stroke="#1e1a15" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21.0" y1="146.0" x2="75.0" y2="146.0" stroke="#1e1a15" stroke-width="5.2" stroke-linecap="round" /></g><g transform="translate(114.0,0)"><path d="M69.6 95.2 A30 30 0 1 0 69.6 136.8" fill="none" stroke="#1e1a15" stroke-width="5.2" stroke-linecap="round"/><line x1="69.6" y1="136.8" x2="66.9" y2="147.5" stroke="#1e1a15" stroke-width="4.0" stroke-linecap="round" /><line x1="69.6" y1="136.8" x2="59.0" y2="139.9" stroke="#1e1a15" stroke-width="4.0" stroke-linecap="round" /></g><g transform="translate(228.0,0)"><circle cx="48.0" cy="116.0" r="30" fill="none" stroke="#a3311b" stroke-width="6.0"/></g></svg></div>
+<div class="fn"><a href="/script/">The Script</a><a href="/book/">Book of Quantum Wisdom</a><a href="/concept/">Concept</a><a href="/spec/">Specification</a><a href="https://github.com/quantag/mrolang">Source</a></div>
+<div class="fc">MR(O) lang · an alphabet of quantum mechanics</div>
+</div></footer>
+</body>
+</html>
