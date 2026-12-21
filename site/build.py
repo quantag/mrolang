@@ -137,6 +137,7 @@ def layout(path, title, description, h1, kicker, body, toc=None, lead='', jsonld
 <div class="fl">{svg(hcat([M(), R('', None), O()], gap=18), 0.14, (40, 160))}</div>
 <div class="fn">{''.join(f'<a href="/{p}">{n}</a>' for p, n, _ in NAV)}<a href="https://github.com/quantag/mrolang">Source</a></div>
 <div class="fc">MR(O) lang · an alphabet of quantum mechanics</div>
+<div class="fcopy">© Quantag IT Solutions GmbH 2027 · <a href="https://qnative.site">qnative.site</a></div>
 </div></footer>
 </body>
 </html>

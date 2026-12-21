@@ -154,6 +154,8 @@ pre.code{background:#efe6d2;border-left:3px solid var(--red);margin:10px 0;paddi
 .fn{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--sc);font-weight:600;letter-spacing:.5px}
 .fn a{color:var(--ink2);text-decoration:none}
 .fc{margin-left:auto;font-style:italic}
+.fcopy{flex-basis:100%;font-size:13px;color:var(--soft);letter-spacing:.3px}
+.fcopy a{color:var(--soft)}
 
 @media (max-width:900px){
   body{font-size:18px}
