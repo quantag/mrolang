@@ -190,7 +190,9 @@ def home():
         ('Words', 'spread · zero_mark · reflect · ctrl · evolve · iqft · mark(O)',
          'Families of letter sequences over a register, each with an expansion, an action and a cost.'),
         ('Phrases', 'correct · grover · qpe · amplify',
-         'Complete tasks that compose words with the grammar and return a state or a classical answer.'),
+         'Complete quantum texts that compose words with the grammar and return a state or bits.'),
+        ('Tasks', 'search · period · mean · vqe · ground',
+         'Dialogues of the CPU with the QPU: phrases under a schedule, closed by a check, returning an answer with its kind.'),
     ]
     lad = ''.join(f'<div class="rung"><div class="rk">{k}</div><div class="rv tf">{v}</div><div class="rd">{d}</div></div>'
                   for k, v, d in ladder)
@@ -200,6 +202,9 @@ def home():
                      unit(power(hcat([mark_O(), spread(True), zero_mark(), spread()], 8), 'r'),
                           '( mark(O) · inv(spread) zero_mark spread )<sup>r</sup>'),
                      unit(read_all(), 'read_all')])
+    gro = hcat([spread(), power(hcat([mark_O(), spread(True), zero_mark(), spread()], 8), 'r'), read_all()], 14)
+    search_task = phrase(['<div class="unit">' + sg(task(gro, 'verified'), 0.44, (0, 212))
+                          + '<div class="tr">repeat: x = grover(O, r); if O(x): return x verified</div></div>'])
 
     body = f'''
 <section class="sec intro">
@@ -215,7 +220,7 @@ def home():
 
 <section class="sec">
 <h2 id="hierarchy"><a class="anchor" href="#hierarchy">From letters to algorithms</a></h2>
-<p>Rotations about Pauli strings of weight one and two generate every unitary, and measurement adds every readout and feedback. So any quantum algorithm can be written with M and R alone. Fixed combinations recur, and each recurring pattern earns a name: letters form syllables, syllables form words, words form phrases.</p>
+<p>Rotations about Pauli strings of weight one and two generate every unitary, and measurement adds every readout and feedback. So any quantum algorithm can be written with M and R alone. Fixed combinations recur, and each recurring pattern earns a name: letters form syllables, syllables form words, words form phrases. Phrases under a classical schedule form tasks, and every quantum algorithm is a task.</p>
 <div class="ladder">{lad}</div>
 <p class="more"><a href="/concept/">The concept: every level with its formulas →</a></p>
 </section>
@@ -236,11 +241,25 @@ if x: R(ZI, pi/2)      # turn the sign back</pre>
 </section>
 
 <section class="sec">
+<h2 id="task"><a class="anchor" href="#task">The search, as a task</a></h2>
+<div class="ins">{search_task}</div>
+<pre class="code">task search(O, n) -&gt; x : verified | spent
+    k = 1
+    repeat within q &lt;= B:
+        r = uniform(k)                 # rounds of this run
+        x = grover(O, r)               # the phrase, on fresh qubits
+        if O(x): return x verified     # the Seal checks its own answer
+        k = min(6/5 * k, sqrt(2^n))
+    spent</pre>
+<p>A task is a dialogue. The phrase asks, the CPU checks the answer with the same Seal, and the phrase is spoken again on fresh qubits until the check accepts. The arc under the text is the Return; the small red ring at its end is the verdict. Every answer of a task carries its kind: read, verified, estimate, spent or classical.</p>
+</section>
+
+<section class="sec">
 <div class="tiles">
-<a class="tile" href="/script/"><div class="tk">The Script</div><div class="td">The signs of the alphabet: Fall, Turn and Seal, the marks, the table of letters, syllables, words, phrases and specimens of writing.</div></a>
+<a class="tile" href="/script/"><div class="tk">The Script</div><div class="td">The signs of the alphabet: Fall, Turn and Seal, the marks, the table of letters, syllables, words, phrases, tasks and specimens of writing.</div></a>
 <a class="tile" href="/book/"><div class="tk">The Algorithm Book</div><div class="td">Eighteen quantum algorithms written in the language and in its script, from the Twins to Shor, HHL, VQE and QAOA.</div></a>
 <a class="tile" href="/concept/"><div class="tk">Concept</div><div class="td">The hierarchy with its formulas, the growth rule, the oracle as a CPU lambda, and a molecule solved step by step.</div></a>
-<a class="tile" href="/spec/"><div class="tk">Specification</div><div class="td">The text form, the grammar, the normative expansion of every element and the cost model.</div></a>
+<a class="tile" href="/spec/"><div class="tk">Specification</div><div class="td">The text form, the grammar, the normative expansion of every element, the tasks with their guarantees and the cost model.</div></a>
 </div>
 </section>
 '''
@@ -253,12 +272,12 @@ if x: R(ZI, pi/2)      # turn the sign back</pre>
          'publisher': ORG},
         {'@context': 'https://schema.org', '@type': 'ComputerLanguage', 'name': 'MR(O)',
          'alternateName': ['MRO lang', 'MR language'], 'url': BASE + '/',
-         'description': 'A hierarchical quantum programming language: letters M (measurement) and R (rotation about a Pauli string), syllables, words and phrases, and O, a CPU function lifted to a quantum oracle.'},
+         'description': 'A hierarchical quantum programming language: letters M (measurement) and R (rotation about a Pauli string), syllables, words, phrases and tasks, and O, a CPU function lifted to a quantum oracle.'},
     ]
     return layout('', 'MR(O) lang: an alphabet of quantum mechanics',
-                  'MR(O) is a hierarchical language for quantum algorithms. Two letters, measurement M and rotation R, grow into syllables, words and phrases; O lifts a CPU function to a quantum oracle.',
+                  'MR(O) is a hierarchical language for quantum algorithms. Two letters, measurement M and rotation R, grow into syllables, words, phrases and tasks; O lifts a CPU function to a quantum oracle.',
                   'An alphabet of quantum mechanics', 'MR(O) LANG', body,
-                  lead='Two letters, measurement and rotation, and one seal for the classical rule. From them grow syllables, words and phrases, and every quantum algorithm.',
+                  lead='Two letters, measurement and rotation, and one seal for the classical rule. From them grow syllables, words, phrases and tasks, and every quantum algorithm.',
                   jsonld=ld, hero_extra=hero)
 
 
@@ -271,7 +290,7 @@ def article_ld(path, headline, desc):
 
 def page_script():
     body, toc = sections(read('script.html'))
-    d = 'The MR(O) script: every sign is the drawing of one principle of quantum mechanics. Fall (measurement), Turn (rotation), Seal (classical rule), their marks, syllables, words, phrases and specimens.'
+    d = 'The MR(O) script: every sign is the drawing of one principle of quantum mechanics. Fall (measurement), Turn (rotation), Seal (classical rule), their marks, syllables, words, phrases, tasks and specimens.'
     hero = f'<div class="hero-art small">{sg(hcat([M(), R("", None), O()], gap=50), 0.6, (40, 160))}</div>'
     return layout('script/', 'The Script: an alphabet of nature', d, 'The Script', 'MR(O) LANG · THE SIGNS',
                   body, toc,
@@ -298,13 +317,13 @@ def page_book():
     d = 'Eighteen quantum algorithms written in MR(O) and its script: Bell pair, teleportation, dense coding, Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor, Grover, amplitude estimation, phase estimation, HHL, VQE, QAOA.'
     return layout('book/', 'The Algorithm Book', d, 'The Algorithm Book', 'MR(O) LANG · ALGORITHMS',
                   body, toc,
-                  lead='Eighteen quantum algorithms, written in the language and in its script. Each entry gives the task, the text in MR(O), the same text in signs, the number of calls to the Seal, and why it works.',
+                  lead='Eighteen quantum algorithms, written in the language and in its script. Each entry gives the aim, its level (phrase or task), the text in MR(O), the same text in signs, the number of calls to the Seal, and why it works.',
                   jsonld=article_ld('book/', 'The Algorithm Book', d))
 
 
 def page_concept():
     body, toc = sections(read('concept.html'))
-    d = 'The MR(O) language concept: measurement and rotation as letters, syllables, words and phrases with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.'
+    d = 'The MR(O) language concept: measurement and rotation as letters, syllables, words, phrases and tasks with explicit formulas, the growth rule, the oracle as a CPU lambda, and the H6 ground state in 17 lines.'
     return layout('concept/', 'Concept: a hierarchical quantum language', d, 'Concept', 'MR(O) LANG · FOUNDATIONS',
                   body, toc,
                   lead='Measurement and rotation are the two physical principles at the base. Every level above is built from the one below it, and every element expands into letters.',
@@ -313,8 +332,8 @@ def page_concept():
 
 def page_spec():
     body, toc = sections(read('spec.html'))
-    d = 'Specification of the MR(O) language: text form, grammar, letters, syllables, words and phrases with normative expansions, the oracle contract and the cost model.'
-    return layout('spec/', 'Specification', d, 'Specification', 'MR(O) LANG · LANGUAGE 0.9',
+    d = 'Specification of the MR(O) language: text form, grammar, letters, syllables, words, phrases and tasks with normative expansions, the oracle contract and the cost model.'
+    return layout('spec/', 'Specification', d, 'Specification', 'MR(O) LANG · LANGUAGE 0.10',
                   body, toc,
                   lead='The normative definition of MR(O): what a program is, what each element means, and what it costs.',
                   jsonld=article_ld('spec/', 'MR(O) language specification', d))

@@ -265,3 +265,32 @@ def cond(keys, g):
     return hcat([hook(keys), g], -4)
 def O_bits():        return word([O('*X')], each=True)
 def turn_O(P='Y'):   return word([R('Z*' + P, 'seal', tie='all')])
+
+
+# ------------------------------------------------------------------ tasks
+def verdict(kind):
+    """the closing mark of a task: where the answer meets the classical world"""
+    w, cx = 40, 20
+    if kind == 'read':
+        return G(w, line(cx - 11, BY + 12, cx + 11, BY + 12, 3))
+    s = dot(cx, BY, 13, c=RED, fill=False, w=4)
+    if kind == 'verified':
+        s += dot(cx, BY, 4.6, c=RED)
+    elif kind == 'estimate':
+        s += dot(cx, BY, 4.6, c=RED, fill=False, w=2.4)
+    elif kind == 'classical':
+        s += line(cx - 6, BY, cx + 6, BY, 3, RED)
+    return G(w, s)
+
+
+def task(g, kind='verified'):
+    """a task: the phrase under the Return, an arc that leads from the last sign
+    back to the first, closed by the verdict"""
+    a, b, y = 12, g.w - 8, WL + 13
+    s = g.svg
+    s += (f'<path d="M{b} {y} Q{(a+b)/2:.1f} {y+38} {a} {y}" fill="none" stroke="{INK}" '
+          f'stroke-width="2.6" stroke-linecap="round"/>')
+    s += line(a, y, a + 11, y + 1, 2.6) + line(a, y, a + 4, y + 11, 2.6)
+    v = verdict(kind)
+    s += f'<g transform="translate({g.w + 4},0)">{v.svg}</g>'
+    return G(g.w + 4 + v.w, s)
