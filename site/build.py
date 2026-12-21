@@ -3,7 +3,7 @@
     python3 site/build.py
 
 Content fragments live in site/content/*.html; the glyphs of the script are
-drawn by site/glyphs.py. Output is plain HTML + CSS, served by GitHub Pages
+drawn by site/glyphs.py. Output is plain HTML + CSS, uploaded to the web server
 by the deploy workflow in quantag/qnative (rsync over SSH).
 """
 import datetime
@@ -175,7 +175,7 @@ def home():
         (R('Z', 'pts', 1), 'Turn', 'R(P,t) = exp(−itP)',
          'Rotation', 'Closed evolution. Shifts the +1 and −1 eigenspaces of P by opposite phases. Reversible; coherence survives.'),
         (O(), 'Seal', 'O = lift(f)', 'The classical rule',
-         'A function written for the CPU, checked on every input and lifted by the runtime to a coherent oracle on the QPU.'),
+         'A function written for the CPU, checked by the runtime and lifted to a coherent oracle on the QPU. It expands into Turns.'),
     ]
     cards = ''.join(f'''<div class="lcard{' red' if n == 'Seal' else ''}">
 <div class="lg">{sg(g, 0.9)}</div>
@@ -184,13 +184,13 @@ def home():
 <p>{d}</p></div>''' for g, n, f, p, d in letters)
 
     ladder = [
-        ('Letters', 'M · R · O', 'Measurement and rotation about a Pauli string; the oracle from the CPU.'),
+        ('Letters', 'M · R', 'Measurement and rotation about a Pauli string. The Seal O carries the rule of the problem from the CPU.'),
         ('Syllables', 'mix · mark · link · read · check · had',
          'One or two letters on at most two qubits, or a measurement with the correction it controls.'),
         ('Words', 'spread · zero_mark · reflect · ctrl · evolve · iqft · mark(O)',
          'Families of letter sequences over a register, each with an expansion, an action and a cost.'),
         ('Phrases', 'correct · grover · qpe · amplify',
-         'Complete tasks that compose words with the grammar and end in a classical answer.'),
+         'Complete tasks that compose words with the grammar and return a state or a classical answer.'),
     ]
     lad = ''.join(f'<div class="rung"><div class="rk">{k}</div><div class="rv tf">{v}</div><div class="rd">{d}</div></div>'
                   for k, v, d in ladder)
@@ -208,8 +208,8 @@ def home():
 </section>
 
 <section class="sec">
-<h2 id="letters"><a class="anchor" href="#letters">Three letters</a></h2>
-<p>Measurement and rotation are the two things quantum mechanics lets us do to a state. MR takes them as its two letters. The third letter, O, brings knowledge of the problem from the classical world. Every sign of the script is the drawing of one law of nature.</p>
+<h2 id="letters"><a class="anchor" href="#letters">Two letters and a seal</a></h2>
+<p>Measurement and rotation are the two things quantum mechanics lets us do to a state. MR takes them as its two letters. Each is necessary: measurement brings every answer to the classical world, and rotation by fine angles carries the power of the quantum computer. The Seal, O, brings the rule of the problem from the classical world. Every sign of the script is the drawing of one law of nature.</p>
 <div class="lcards">{cards}</div>
 </section>
 
@@ -232,7 +232,7 @@ if x: R(ZI, pi/2)      # turn the sign back</pre>
 <section class="sec">
 <h2 id="search"><a class="anchor" href="#search">The search, in the script</a></h2>
 <div class="ins">{search}</div>
-<p>Spread a register over all answers. Then, r times: mark the answers the Seal accepts, and reflect about the spread state. Read every qubit. An accepted answer appears with high probability. The red ring is the only place where the problem enters; everything else is Fall and Turn.</p>
+<p>Spread a register over all answers. Then, r times: mark the answers the Seal accepts, and reflect about the spread state. Read every qubit. An accepted answer appears with high probability. The red ring is where the problem enters this text; everything else is Fall and Turn.</p>
 </section>
 
 <section class="sec">
@@ -298,7 +298,7 @@ def page_book():
     d = 'Eighteen quantum algorithms written in MR(O) and its script: Bell pair, teleportation, dense coding, Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor, Grover, amplitude estimation, phase estimation, HHL, VQE, QAOA.'
     return layout('book/', 'The Algorithm Book', d, 'The Algorithm Book', 'MR(O) LANG · ALGORITHMS',
                   body, toc,
-                  lead='Eighteen quantum algorithms, written in the language and in its script. Each recipe gives the task, the text in MR(O), the same text in signs, the number of calls to the Seal, and why it works.',
+                  lead='Eighteen quantum algorithms, written in the language and in its script. Each entry gives the task, the text in MR(O), the same text in signs, the number of calls to the Seal, and why it works.',
                   jsonld=article_ld('book/', 'The Algorithm Book', d))
 
 

@@ -39,56 +39,72 @@
 <nav class="toc" aria-label="Contents"><div class="toc-h">Contents</div><a href="#1-programs">1. Programs</a><a href="#2-the-letters">2. The letters</a><a href="#3-text-form">3. Text form</a><a href="#4-grammar-of-composition">4. Grammar of composition</a><a href="#5-the-vocabulary">5. The vocabulary</a><a href="#6-the-oracle">6. The oracle</a><a href="#7-cost-model">7. Cost model</a><a href="#8-the-growth-rule">8. The growth rule</a></nav>
 <article class="content">
 <section class="sec"><h2 id="1-programs"><a class="anchor" href="#1-programs">1. Programs</a></h2>
-<p>An MR(O) program acts on named registers of qubits and on classical bits. It is a sequence of statements read from top to bottom. Every quantum statement expands, through a finite chain of definitions, into the two letters M and R; problem knowledge enters only through oracles O.</p>
+<p>An MR(O) program acts on named registers of qubits and on classical bits. It is a sequence of statements read from top to bottom. Every quantum statement expands, through a finite chain of definitions, into the two letters M and R. The problem sets their crowns and angles: a rule enters through the Seal O, and numbers enter as named data such as the terms of a Hamiltonian.</p>
 <table class="t">
 <tr><th style="width:26%">Term</th><th>Definition</th></tr>
 <tr><td><b>Qubit</b></td><td>A fresh qubit starts in |0⟩. Qubits are named by register and index, <span class="tf">sys[3]</span>, or by a bare name for a register of size one.</td></tr>
-<tr><td><b>Pauli string</b></td><td>A word over I, X, Y, Z. The first symbol acts on the first qubit of the target list. <span class="tf">Z_S</span> is Z on every qubit of the set S and I elsewhere.</td></tr>
+<tr><td><b>Pauli string</b></td><td>A word over I, X, Y, Z. The first symbol acts on the first qubit of the target list; with the target list left out, the string addresses the qubits in the order of their declaration. A string of one symbol with several targets applies to each target in turn. <span class="tf">Z_S</span> is Z on every qubit of the set S and I elsewhere, and <span class="tf">X_i</span> is X on qubit i. The string of I alone is the letter of pure phase.</td></tr>
 <tr><td><b>Bit</b></td><td>A classical value 0 or 1 returned by M. Bits are named by assignment and may control later statements.</td></tr>
 <tr><td><b>Time order</b></td><td><span class="tf">A B</span> applies A first, then B.</td></tr>
-<tr><td><b>Equivalence</b></td><td>≃ is equality up to a global phase. A compiler may emit any sequence of letters with the same action up to a global phase.</td></tr>
+<tr><td><b>Equivalence</b></td><td>≃ is equality up to a global phase. For a whole program a compiler may emit any sequence of letters with the same action up to a global phase. Inside ctrl the phase of a text is physical: there the compiler keeps the exact action of the normative expansion. A compiled form may borrow fresh ancillas and returns them to |0⟩.</td></tr>
+<tr><td><b>Data</b></td><td>Classical numbers that the host supplies under a name: the terms c_j, P_j of a Hamiltonian H, the edges of a graph, the angles of an ansatz. Data sets crowns and angles of R.</td></tr>
 </table></section>
 <section class="sec"><h2 id="2-the-letters"><a class="anchor" href="#2-the-letters">2. The letters</a></h2>
-<p>The base level consists of two letters and one element from outside.</p>
+<p>The base level consists of two letters, M and R, and one seal, O, that carries a classical rule into the text.</p>
 <table class="t">
 <tr><th style="width:18%">Letter</th><th style="width:38%">Definition</th><th>Rules</th></tr>
-<tr><td class="tf">R(P, t)</td><td>exp(−itP) for a Pauli string P and a real angle t.</td><td>Unitary. inv(R(P,t)) = R(P,−t). R(P,π/2) ≃ P.</td></tr>
+<tr><td class="tf">R(P, t)</td><td>exp(−itP) for a Pauli string P and a real angle t.</td><td>Unitary: the solution of the Schrödinger equation with Hamiltonian P after time t. inv(R(P,t)) = R(P,−t). R(P,π/2) = −i·P.</td></tr>
 <tr><td class="tf">M(P)</td><td>Returns b ∈ {0,1} with probability ‖Π_b ψ‖², Π_b = (I + (−1)<sup>b</sup>P)/2, and leaves Π_b ψ, normalized.</td><td>Irreversible. A statement that contains M runs forward only; ctrl and reflect take statements made of R alone.</td></tr>
-<tr><td class="tf">O = lift(f, bits = n)</td><td>An oracle for a classical function f : {0,1}<sup>n</sup> → {0,1}, given as machine code for the CPU.</td><td>Defined in section 6. Used through its phase form mark(O) and its bit form O.bit(y).</td></tr>
 </table>
-<div class="rule"><b>Postulate of completeness.</b> Rotations about Pauli strings of weight one and two generate every unitary, and M adds every readout and feedback. Every quantum algorithm is a sequence of M and R, with O supplying knowledge of the problem.</div></section>
+<table class="t">
+<tr><th style="width:18%">Seal</th><th style="width:38%">Definition</th><th>Rules</th></tr>
+<tr><td class="tf">O = lift(f, bits = n)</td><td>An oracle for a classical function f : {0,1}<sup>n</sup> → {0,1}, given as machine code for the CPU.</td><td>Defined in section 6. Expands into R through its phase form mark(O) and its bit form O.bit(y).</td></tr>
+</table>
+<div class="rule"><b>Postulate of completeness.</b> Rotations about Pauli strings of weight one and two generate every unitary, and M adds every readout and feedback. Every quantum algorithm is a sequence of M and R; the problem chooses their crowns and angles, through the Seal and through data.</div>
+<div class="rule"><b>Postulate of necessity.</b> Each letter carries its own share. Texts of M, with R of one and two points (angles π/2 and π/4), are stabilizer texts, which a classical computer follows in polynomial time. The third point, R(P,π/8), opens the full power of the quantum computer, and M brings every answer to the classical world.</div></section>
 <section class="sec"><h2 id="3-text-form"><a class="anchor" href="#3-text-form">3. Text form</a></h2>
-<p>The grammar of the text form, in EBNF. Whitespace separates tokens; a line break ends a statement unless the next line is indented, which continues it. <span class="tf">#</span> starts a comment to the end of the line.</p>
-<pre class="code">program    = { statement } ;
-statement  = qubits | oracle | worddef | assign | if | for | seq ;
+<p>The grammar of the text form, in EBNF. Whitespace separates tokens; a line break ends a statement unless the next line is indented, which continues it. The body of <span class="tf">for</span> and of <span class="tf">if</span> is the rest of its line; when the line ends at the colon, the body is the block of indented lines that follow. <span class="tf">#</span> starts a comment to the end of the line.</p>
+<pre class="code">program    = { line } ;
+line       = statement { ";" statement } ;
+statement  = qubits | oracle | worddef | assign | if | seq ;
 
 qubits     = "qubits" reg { "," reg } ;
-reg        = name [ int ] ;
-oracle     = name "=" "lift" "(" name "," "bits" "=" int ")" ;
-worddef    = "word" name "=" seq ;
-assign     = name "=" ( measure | call ) { ";" assign } ;
+reg        = name [ expr ] ;
+oracle     = name "=" "lift" "(" name "," "bits" "=" expr ")" ;
+worddef    = "word" name [ "(" name ")" ] "=" seq ;
+assign     = name [ "[" expr "]" ] "=" ( measure | call ) ;
 
 seq        = item { item } ;
-item       = letter | call | inv | power | ctrlitem | group ;
+item       = ( letter | call | inv | ctrlitem | group | for ) [ "^" expr ] ;
 letter     = rot | measure ;
-rot        = "R" "(" pauli "," angle ")" [ "on" targets ] ;
+rot        = "R" "(" pauli "," expr ")" [ "on" targets ] ;
 measure    = "M" "(" pauli ")" [ "on" targets ] ;
-call       = name [ "(" args ")" ] [ "on" targets ] ;
+call       = name [ "(" arg { "," arg } ")" ] [ "on" targets ] ;
+arg        = expr | targets | seq ;
 inv        = "inv" "(" seq ")" ;
-power      = item "^" expr ;
 ctrlitem   = "ctrl" "(" target "," seq ")" ;
 group      = "(" seq ")" ;
 
-if         = "if" cond ":" seq ;
-for        = "for" name ( "in" range | ":" ) seq ;
-cond       = bits | "(" bits { "," bits } ")" "=" "(" bits { "," bits } ")"
-           | cond "and" cond | name "(" name ")" ;
+for        = "for" binder [ "in" ( range | name ) ] ":" body ;
+binder     = name | "(" name "," name ")" ;
+if         = "if" cond ":" body ;
+body       = simple { ";" simple } ;
+simple     = seq | assign ;
+cond       = test { "and" test } ;
+test       = name [ "=" expr ]
+           | "(" name { "," name } ")" "=" "(" expr { "," expr } ")"
+           | name "(" name ")" ;
 
-pauli      = ( "I" | "X" | "Y" | "Z" ) { "I" | "X" | "Y" | "Z" } | "Z_" set ;
-angle      = expr ;                      (* pi, numerals, names, + - * / ^ *)
-targets    = target | name "[" range "]" | name "[" int { "," int } "]" ;
-target     = name [ "[" int "]" ] ;
-range      = expr ".." expr ;</pre>
+pauli      = axis { axis } | site { site } ;
+axis       = "I" | "X" | "Y" | "Z" ;
+site       = ( "X" | "Y" | "Z" ) "_" name ;
+targets    = target | name "[" range "]" | name "[" expr { "," expr } "]" ;
+target     = name [ "[" expr "]" ] ;
+range      = expr ".." expr ;
+expr       = [ "-" ] term { ( "+" | "-" | "*" | "/" | "^" ) term } ;
+term       = number | "pi" | name [ "(" expr ")" ] | "(" expr ")" ;
+name       = alpha { alpha | digit | "_" | "." } ;
+number     = digit { digit } [ "." digit { digit } ] ;</pre>
 <p>Example, a complete program:</p>
 <pre class="code">qubits sys 12, ph 9
 O = lift(below_cut, bits = 9)               # the rule, from the CPU
@@ -109,23 +125,31 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <tr><td class="tf">inv(W)</td><td>The letters of W in reverse order with negated angles. Defined for W made of R alone.</td></tr>
 <tr><td class="tf">ctrl(c, W)</td><td>Each R(P,t) in W becomes R(P,t/2) R(Z<sub>c</sub>P,−t/2). W runs only where qubit c is 1. Defined for W made of R alone.</td></tr>
 <tr><td class="tf">for j in a..b: W</td><td>Unrolls W once per value of j, in order. <span class="tf">for i:</span> runs over every qubit of the register in use.</td></tr>
-<tr><td class="tf">if b: W</td><td>W runs when the classical bit b is 1. Information flows forward only.</td></tr>
+<tr><td class="tf">if b: W</td><td>W runs when the classical bit b is 1. Information flows forward.</td></tr>
 <tr><td class="tf">word N = W</td><td>Binds the name N to W. A local definition is visible to the rest of the program.</td></tr>
 </table>
-<p>Host loops, such as an optimizer over angles, sit outside the program. A phrase runs to its end and returns classical data to the host.</p></section>
+<p>Host loops, such as an optimizer over angles, sit outside the program. A phrase runs to its end and hands its bits to the host.</p>
+<h3>4.1 Kinds of text</h3>
+<p>Every text has one of three kinds, and the kind decides which forms accept it.</p>
+<table class="t">
+<tr><th style="width:18%">Kind</th><th style="width:34%">Made of</th><th>Forms it enters</th></tr>
+<tr><td><b>Turning</b></td><td>R alone</td><td>Has inv; stands inside ctrl, reflect and powers. Its action is a unitary with an exact phase.</td></tr>
+<tr><td><b>Asking</b></td><td>Contains M</td><td>Runs forward; returns bits; its bits steer later text through if.</td></tr>
+<tr><td><b>Rule</b></td><td>O and data</td><td>Evaluated on the CPU; sets crowns and angles of turning text; O(m) tests a measured value.</td></tr>
+</table></section>
 <section class="sec"><h2 id="5-the-vocabulary"><a class="anchor" href="#5-the-vocabulary">5. The vocabulary</a></h2>
-<p>Every element has a normative expansion over the level below it. The expansion is its meaning.</p>
+<p>Every element has a normative expansion over the level below it. The expansion is its meaning, with its exact phase.</p>
 <h3>5.1 Syllables</h3>
 <p>A syllable is one or two letters on at most two qubits, or a measurement followed by the correction it controls.</p>
 <table class="t">
 <tr><th style="width:16%">Syllable</th><th style="width:36%">Expansion</th><th>Action</th></tr>
 <tr><td class="tf">mix</td><td class="tf">R(Y,π/4)</td><td>|0⟩ → |+⟩, |1⟩ → −|−⟩.</td></tr>
 <tr><td class="tf">mix°</td><td class="tf">M(X); if b: R(Z,π/2)</td><td>On a fresh qubit: |0⟩ → |+⟩ through a measurement.</td></tr>
-<tr><td class="tf">mark</td><td class="tf">R(Z,π/2)</td><td>≃ Z.</td></tr>
-<tr><td class="tf">link(t)</td><td class="tf">R(IX,t/2) R(ZX,−t/2)</td><td>exp(−it |1⟩⟨1| ⊗ X). CNOT ≃ link(π/2) R(ZI,π/4).</td></tr>
+<tr><td class="tf">mark</td><td class="tf">R(Z,π/2)</td><td>= −i·Z.</td></tr>
+<tr><td class="tf">link(t)</td><td class="tf">R(IX,t/2) R(ZX,−t/2)</td><td>exp(−it |1⟩⟨1| ⊗ X). CNOT = e<sup>iπ/4</sup> · link(π/2) R(ZI,π/4).</td></tr>
 <tr><td class="tf">read</td><td class="tf">M(Z)</td><td>Reads one bit.</td></tr>
 <tr><td class="tf">check</td><td class="tf">M(ZZ)</td><td>Reads only the parity of two bits.</td></tr>
-<tr><td class="tf">had</td><td class="tf">mark mix</td><td>≃ Hadamard.</td></tr>
+<tr><td class="tf">had</td><td class="tf">mark mix</td><td>= −i·H, the Hadamard gate.</td></tr>
 </table>
 <h3>5.2 Words</h3>
 <p>A word is a family of letter sequences indexed by register size or data, given by a finite expansion into syllables, letters and other words.</p>
@@ -134,22 +158,22 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <tr><td class="tf">spread(n)</td><td class="tf">mix₁ mix₂ … mixₙ</td><td>Equal amplitudes on a fresh register. n letters.</td></tr>
 <tr><td class="tf">read_all(n)</td><td class="tf">read₁ … readₙ</td><td>Reads every qubit. n letters.</td></tr>
 <tr><td class="tf">parity(S)</td><td class="tf">M(Z_S)</td><td>Parity of the qubits in S. One letter.</td></tr>
-<tr><td class="tf">zero_mark(n)</td><td class="tf">∏<sub>S≠∅</sub> R(Z_S, π/2ⁿ)</td><td>≃ I − 2|0…0⟩⟨0…0|. O(n) Toffoli gates with ancillas.</td></tr>
-<tr><td class="tf">reflect(A)</td><td class="tf">inv(A) zero_mark A</td><td>Reflection about A|0…0⟩.</td></tr>
-<tr><td class="tf">ctrl(c, W)</td><td class="tf">R(P,t) → R(P,t/2) R(Z_c P,−t/2)</td><td>Runs W only when qubit c is 1. Doubles the letters.</td></tr>
+<tr><td class="tf">zero_mark(n)</td><td class="tf">∏<sub>S</sub> R(Z_S, π/2ⁿ), over every subset S, the empty one included</td><td>= I − 2|0…0⟩⟨0…0|, exactly: mark(O) for the f that is 1 at zero alone. Compiled: O(n) Toffoli gates with ancillas.</td></tr>
+<tr><td class="tf">reflect(A)</td><td class="tf">inv(A) zero_mark A</td><td>= I − 2 A|0…0⟩⟨0…0|A†, the reflection about A|0…0⟩.</td></tr>
+<tr><td class="tf">ctrl(c, W)</td><td class="tf">R(P,t) → R(P,t/2) R(Z_c P,−t/2)</td><td>Runs W only when qubit c is 1, with the exact phase of W. Doubles the letters.</td></tr>
 <tr><td class="tf">evolve(H,τ,r)</td><td class="tf">(R(P₁,c₁δ/2) … R(P_L,c_Lδ) … R(P₁,c₁δ/2))<sup>r</sup>, δ = τ/r</td><td>≈ exp(−iHτ) for H = Σ c_j P_j. (2L − 1)·r letters.</td></tr>
 <tr><td class="tf">iqft(k)</td><td class="tf">had on each qubit; cphase(φ) = R(ZI,φ/4) R(IZ,φ/4) R(ZZ,−φ/4) between pairs</td><td>Inverse Fourier transform. 2k + 3k(k−1)/2 letters. Bit reversal is a relabeling.</td></tr>
-<tr><td class="tf">mark(O)</td><td class="tf">∏<sub>S</sub> R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩.</td></tr>
-<tr><td class="tf">O.bit(y)</td><td class="tf">∏<sub>S</sub> R(Z_S⊗I, πĉ_S/2) R(Z_S⊗X, −πĉ_S/2)</td><td>|x,y⟩ → |x, y⊕f(x)⟩.</td></tr>
+<tr><td class="tf">mark(O)</td><td class="tf">∏<sub>S</sub> R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩, exactly.</td></tr>
+<tr><td class="tf">O.bit(y)</td><td class="tf">∏<sub>S</sub> R(Z_S⊗I, πĉ_S/2) R(Z_S⊗X, −πĉ_S/2)</td><td>|x,y⟩ → |x, y⊕f(x)⟩, exactly.</td></tr>
 </table>
 <h3>5.3 Phrases</h3>
-<p>A phrase composes words with the grammar. It ends in measurement and returns classical data.</p>
+<p>A phrase composes words with the grammar into a complete task. Its signature names what it takes and what it returns: registers, a state, bits. A phrase that returns an answer ends in M.</p>
 <table class="t">
-<tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Task</th></tr>
-<tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden.</td></tr>
-<tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1.</td></tr>
-<tr><td class="tf">qpe(U,k)</td><td class="tf">spread(k); for j: ctrl(a_j, U^(2^j)); iqft(k); read_all(k)</td><td>Read an eigenphase of U into k bits.</td></tr>
-<tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks.</td></tr>
+<tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Task and what it returns</th></tr>
+<tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden. Returns the corrected state and the syndrome (a,b).</td></tr>
+<tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1. Returns n bits.</td></tr>
+<tr><td class="tf">qpe(U,k)</td><td class="tf">spread(k); for j: ctrl(a_j, U^(2^j)); iqft(k); read_all(k)</td><td>Read an eigenphase of U into k bits. Returns k bits and the eigenstate.</td></tr>
+<tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. Returns the amplified state.</td></tr>
 </table></section>
 <section class="sec"><h2 id="6-the-oracle"><a class="anchor" href="#6-the-oracle">6. The oracle</a></h2>
 <p>An oracle is a classical function written for the CPU and lifted by the runtime to a coherent operation on the QPU.</p>
@@ -157,21 +181,24 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <tr><th style="width:20%">Clause</th><th>Requirement</th></tr>
 <tr><td><b>Function</b></td><td>f : {0,1}<sup>n</sup> → {0,1}, given as machine code: C, C++, Rust, or a lambda in the host language.</td></tr>
 <tr><td><b>Promise</b></td><td>f is total on the whole domain, deterministic, free of side effects, and returns 0 or 1. A superposition queries every input at once, so the promise covers the whole domain.</td></tr>
-<tr><td><b>CPU check</b></td><td>The runtime calls the machine code on every input and stores the truth table before lifting. Larger functions are lifted from the compiler IR of the program.</td></tr>
+<tr><td><b>Lift by table</b></td><td>For a small register, up to about 20–24 bits, the runtime calls the machine code on every input and stores the truth table before lifting. This is the lift for a rule on a readout register, where the search itself runs over a larger system.</td></tr>
+<tr><td><b>Lift by structure</b></td><td>For a large register the runtime lifts the function from the compiler IR of the program, operation by operation, at a cost polynomial in the size of the code. This is the lift for search over the n input bits themselves, where the count of calls q measures the gain.</td></tr>
 <tr><td><b>Phase form</b></td><td>mark(O) = ∏<sub>S</sub> R(Z_S, π ĉ_S), ĉ_S = 2<sup>−n</sup> Σ<sub>x</sub> f(x)(−1)<sup>S·x</sup>. This Walsh form is normative; the runtime emits any equivalent reversible circuit.</td></tr>
-<tr><td><b>Bit form</b></td><td>O.bit(y): |x,y⟩ → |x, y⊕f(x)⟩. link is the bit form of f(x) = x, up to a phase on the control.</td></tr>
+<tr><td><b>Bit form</b></td><td>O.bit(y): |x,y⟩ → |x, y⊕f(x)⟩. link(π/2) is the bit form of f(x) = x, up to a phase on the control.</td></tr>
 <tr><td><b>Several outputs</b></td><td>O.bits(x, y) for f : {0,1}<sup>n</sup> → {0,1}<sup>m</sup> is one call, written as m bit forms under a comb.</td></tr>
+<tr><td><b>Angle form</b></td><td>turn(O, Y) = ∏<sub>S</sub> R(Z_S⊗Y, θ̂_S/2) for a function θ(x) to angles, with θ̂ its Walsh transform: the last qubit turns by θ(x).</td></tr>
 <tr><td><b>Classical use</b></td><td>O(m) applied to a measured value is an ordinary CPU call.</td></tr>
 </table></section>
 <section class="sec"><h2 id="7-cost-model"><a class="anchor" href="#7-cost-model">7. Cost model</a></h2>
-<p>Because every element expands into letters, every program has one cost model.</p>
+<p>Because every element expands into letters, every program has one cost model. The normative expansion gives the meaning; the cost is counted on the compiled form that the runtime emits. zero_mark(n) and the table form of mark(O) have 2ⁿ letters in their normative expansions and O(n) Toffoli gates with ancillas in their compiled forms.</p>
 <table class="t">
 <tr><th style="width:24%">Quantity</th><th>Definition</th></tr>
-<tr><td><b>Letters</b></td><td>The number of R and M letters after full expansion.</td></tr>
+<tr><td><b>Letters</b></td><td>The number of R and M letters of the compiled form.</td></tr>
+<tr><td><b>Points</b></td><td>The R letters counted by angle: one point (π/2, a Pauli string, absorbed as a relabeling of later crowns), two points (π/4, a Clifford turn), three points (π/8, the costly turn of fault-tolerant hardware), and free angles, each synthesized from three-point turns to a stated precision.</td></tr>
 <tr><td><b>Weight</b></td><td>The largest Pauli weight among the letters, and its distribution.</td></tr>
 <tr><td><b>Ancillas</b></td><td>Qubits allocated by lift and by compiled words such as zero_mark.</td></tr>
 <tr><td><b>q</b></td><td>The number of oracle calls in one run of a phrase.</td></tr>
-<tr><td><b>c(O)</b></td><td>Letters and ancillas of one oracle call, reported by lift separately from q.</td></tr>
+<tr><td><b>c(O)</b></td><td>Letters and ancillas of one oracle call, reported by lift separately from q, together with the kind of lift. The price of the oracle in a phrase is q · c(O).</td></tr>
 </table>
 <p>A conforming implementation reports these quantities for a program before it is run.</p></section>
 <section class="sec"><h2 id="8-the-growth-rule"><a class="anchor" href="#8-the-growth-rule">8. The growth rule</a></h2>
@@ -179,9 +206,9 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <table class="t">
 <tr><th style="width:6%">#</th><th style="width:18%">Property</th><th>Content</th></tr>
 <tr><td>1</td><td><b>Expansion</b></td><td>A finite expansion into existing letters, syllables and words for every admissible size.</td></tr>
-<tr><td>2</td><td><b>Action</b></td><td>A closed form of what it does: a unitary, or a measurement with its outcomes.</td></tr>
+<tr><td>2</td><td><b>Action</b></td><td>A closed form of what it does, exact or with a stated error bound: a unitary with its phase, or a measurement with its outcomes.</td></tr>
 <tr><td>3</td><td><b>Cost</b></td><td>Letter count, largest Pauli weight and ancillas, as functions of size.</td></tr>
-<tr><td>4</td><td><b>Inverse</b></td><td>inv(W) for unitary words, made of R alone.</td></tr>
+<tr><td>4</td><td><b>Inverse</b></td><td>inv(W) for turning words, made of R alone.</td></tr>
 <tr><td>5</td><td><b>Reuse</b></td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr>
 </table>
 <div class="rule"><b>Postulate of the script.</b> Every element of the text form has one sign in the <a href="/script/">script</a>, drawn from the signs of its expansion. The script and the text form say the same thing.</div></section>

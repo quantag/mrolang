@@ -3,25 +3,27 @@
 <p class="lead">Quantum algorithms draw on superposition, entanglement, relative phase and interference. Many also exploit symmetries in the problem they solve. These principles give rise to recurring patterns. Using these patterns as building blocks makes even complex quantum algorithms much simpler to describe.</p>
 <p>For example, quantum search and phase estimation both encode information in relative phases and use interference to make it measurable. MR gives these patterns names.</p>
 <h2>Base level — Measurement and rotation</h2>
-<p>Measurement is one of the basic principles of quantum mechanics. An ideal projective measurement returns a classical result, and the wave function collapses onto the part of the state consistent with that result. Between measurements a closed system evolves unitarily: its state rotates in Hilbert space, and all relative phases and coherences are preserved. Measurement and rotation are the two things quantum mechanics lets us do to a state. MR takes them as its two letters.</p>
+<p>Measurement is one of the basic principles of quantum mechanics. An ideal projective measurement returns a classical result, and the wave function collapses onto the part of the state consistent with that result. Between measurements a closed system evolves unitarily: its state rotates in Hilbert space, and all relative phases and coherences are preserved. Measurement and rotation are the two things quantum mechanics lets us do to a state. MR takes them as its two letters. A third principle joins systems: several qubits form one system, and one Pauli string may address them together. In the script this is the tie.</p>
 <table class="t"><tr><th style="width:15%">Letter</th><th style="width:40%">Definition</th><th>Physics</th></tr>
-<tr><td class="k">R(P,t)</td><td>exp(−itP), where P is a Pauli string over I, X, Y, Z and t is an angle.</td><td>Shifts the +1 and −1 eigenspaces of P by opposite phases. Reversible; coherence survives.</td></tr>
-<tr><td class="k">M(P)</td><td>Returns b ∈ {0,1} with probability ‖Π_b ψ‖², where Π_b = (I + (−1)ᵇP)/2, and leaves Π_b ψ, normalized.</td><td>Collapse onto the eigenspace of P that matches the result. M(ZZ) reads only whether two bits agree, so a superposition of 00 and 11 survives.</td></tr></table>
+<tr><td class="k">R(P,t)</td><td>exp(−itP), where P is a Pauli string over I, X, Y, Z and t is an angle.</td><td>The solution of the Schrödinger equation with Hamiltonian P after time t: the angle of a rotation is a time. Shifts the +1 and −1 eigenspaces of P by opposite phases. Reversible; coherence survives.</td></tr>
+<tr><td class="k">M(P)</td><td>Returns b ∈ {0,1} with probability ‖Π_b ψ‖², where Π_b = (I + (−1)ᵇP)/2, and leaves Π_b ψ, normalized.</td><td>Collapse onto the eigenspace of P that matches the result (the Lüders rule). M(ZZ) reads only whether two bits agree, so a superposition of 00 and 11 survives.</td></tr></table>
 <div class="grid2">
 <div class="box"><b>Result 0 &nbsp;/&nbsp; probability |α|²</b><br>For |ψ⟩ = α|0⟩ + β|1⟩, M(Z) leaves |0⟩. An immediate second M(Z) gives 0 with certainty.</div>
 <div class="box" style="background:#f7f2e7"><b>Result 1 &nbsp;/&nbsp; probability |β|²</b><br>M(Z) leaves |1⟩. An immediate second M(Z) gives 1 with certainty.</div></div>
 <p>Rotations about Pauli strings of weight one and two generate every unitary, and measurement adds every readout and feedback. So any quantum algorithm can be written with M and R alone. A fresh qubit starts in |0⟩, and a measured bit may control a later letter.</p>
+<p><b>Each letter is necessary.</b> Measurements on fresh qubits, together with rotations by π/2 and π/4, form stabilizer texts, which a classical computer follows in polynomial time. The rotation by π/8 opens the full power of the quantum computer, and measurement brings every answer to the classical world. The pair M, R is therefore minimal. In the script the angle is written in points, one for π/2, two for π/4, three for π/8: quantum power begins at the third point.</p>
+<p>The alphabet is written for qubits. Other systems are first mapped to qubits, as the electrons of the hydrogen chain are in the example below.</p>
 <p>The price is length. Even a short algorithm becomes thousands of letters, and the patterns that make it work hide in the sequence. We therefore group letters into larger units, level by level, as a language groups sounds into syllables, words and phrases.</p>
 <div class="grid2">
 <div class="box"><b>Time order.</b> “A B” applies A first, then B. inv(A) runs the letters of A backwards with negated angles. W<sup>r</sup> repeats W.</div>
-<div class="box"><b>Qubits and phases.</b> In a string such as ZX the first symbol acts on the first qubit. ≃ means equal up to a global phase.</div></div>
-<div class="ref">Barenco et al. &nbsp;/&nbsp; Elementary gates for quantum computation, 1995<span>↗</span></div><div class="ref">Litinski &nbsp;/&nbsp; A Game of Surface Codes, on Pauli product rotations and measurements<span>↗</span></div>
+<div class="box"><b>Qubits and phases.</b> In a string such as ZX the first symbol acts on the first qubit. ≃ means equal up to a global phase. Inside ctrl the phase of a text is physical, so every expansion carries its exact phase.</div></div>
+<div class="ref">Barenco et al. &nbsp;/&nbsp; Elementary gates for quantum computation, 1995<span>↗</span></div><div class="ref">Litinski &nbsp;/&nbsp; A Game of Surface Codes, on Pauli product rotations and measurements<span>↗</span></div><div class="ref">Bravyi, Smith, Smolin &nbsp;/&nbsp; Trading classical and quantum computational resources, on computation by Pauli measurements, 2016<span>↗</span></div><div class="ref">Gottesman &nbsp;/&nbsp; The Heisenberg representation of quantum computers, on stabilizer circuits, 1998<span>↗</span></div>
 
 <!-- section -->
 
 <h1>From two letters to whole algorithms</h1>
 <p class="lead">Any algorithm can be built from M and R alone. But some fixed combinations of M and R appear again and again, in many algorithms and in many places within one algorithm. Each such recurring pattern earns a name, and the named patterns form the next level. Repeating this step gives syllables, then words, then phrases.</p>
-<p>So every level is built from the one above it. In the diagram, each box names one element and shows its formula over the level above. Arrows show which elements a formula uses.</p>
+<p>So every level is built from the one before it. In the diagram, each box names one element and shows its formula over the level before. Arrows show which elements a formula uses.</p>
 <div class="fig"><svg viewBox="0 0 680 660" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans" style="width:100%">
 <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b9ab92"/></marker><marker id="ao" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a3311b"/></marker></defs>
 <rect x="0" y="10" width="680" height="74" fill="none"/>
@@ -98,7 +100,7 @@
 <rect x="230" y="300" width="104" height="70" rx="8" fill="#fbf8f0"/>
 <text x="282.0" y="318" text-anchor="middle" font-weight="700" font-size="11.5" fill="#4a3a24">zero_mark</text>
 <text x="282.0" y="334" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">∏ R(Z_S, π/2ⁿ)</text>
-<text x="282.0" y="347" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">over S ≠ ∅</text>
+<text x="282.0" y="347" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans" fill="#3c3127">over every S</text>
 <rect x="342" y="300" width="104" height="70" rx="8" fill="#fbf8f0"/>
 <text x="394.0" y="318" text-anchor="middle" font-weight="700" font-size="11.5" fill="#4a3a24">mark(O)</text>
 <text x="394.0" y="334" text-anchor="middle" font-size="9.3" font-family="DejaVu Sans Mono" fill="#3c3127">∏ R(Z_S, π·ĉ_S)</text>
@@ -147,23 +149,23 @@
 </svg></div>
 <div class="grid2" style="margin-top:6px">
 <div class="box"><b>Grammar.</b> “A B” sequence · W<sup>r</sup> repetition · for loops over qubits · if b then W · inv(W). Host loops, such as an optimizer, sit outside the phrase.</div>
-<div class="box"><b>One element from outside.</b> O carries the problem: a classical function written for the CPU and lifted by the runtime (red). Everything else is M and R.</div></div>
+<div class="box"><b>The problem enters from the CPU.</b> O carries a rule: a classical function written for the CPU and lifted by the runtime (red). Data, such as the terms of a Hamiltonian, sets the crowns and angles of R. Everything else is M and R.</div></div>
 <p>The next sections give the construction rule of each level, then O, then one complete algorithm rewritten step by step.</p>
 
 <!-- section -->
 
 <h1>Syllables and words</h1>
-<p class="lead">Every element has a normative expansion over the level above. The expansion is its meaning; a compiler may emit any sequence with the same action up to a global phase.</p>
+<p class="lead">Every element has a normative expansion over the level before. The expansion is its meaning, with its exact phase; for a whole program a compiler may emit any sequence with the same action up to a global phase.</p>
 <h2>Next level — Syllables</h2>
 <p><b>Rule.</b> A syllable is one or two letters on at most two qubits, or a measurement followed by the correction it controls.</p>
 <table class="t"><tr><th style="width:13%">Syllable</th><th style="width:35%">Formula over letters</th><th>Action</th></tr>
 <tr><td class="k">mix</td><td class="m">R(Y,π/4)</td><td>|0⟩ → |+⟩, |1⟩ → −|−⟩. Distributes amplitude across two alternatives.</td></tr>
 <tr><td class="k">mix°</td><td class="m">M(X); if b = 1 then R(Z,π/2)</td><td>On a fresh qubit: |0⟩ → |+⟩ through a measurement.</td></tr>
-<tr><td class="k">mark</td><td class="m">R(Z,π/2)</td><td>≃ Z. Reverses the relative sign of |1⟩.</td></tr>
-<tr><td class="k">link(t)</td><td class="m">R(IX,t/2) R(ZX,−t/2)</td><td>= exp(−it |1⟩⟨1| ⊗ X). Rotates the second qubit only when the first is 1. CNOT ≃ link(π/2) R(ZI,π/4).</td></tr>
+<tr><td class="k">mark</td><td class="m">R(Z,π/2)</td><td>= −i·Z. Reverses the relative sign of |1⟩.</td></tr>
+<tr><td class="k">link(t)</td><td class="m">R(IX,t/2) R(ZX,−t/2)</td><td>= exp(−it |1⟩⟨1| ⊗ X). Rotates the second qubit only when the first is 1. CNOT = e<sup>iπ/4</sup> · link(π/2) R(ZI,π/4).</td></tr>
 <tr><td class="k">read</td><td class="m">M(Z)</td><td>Reads one bit.</td></tr>
 <tr><td class="k">check</td><td class="m">M(ZZ)</td><td>Reads only the parity of two bits.</td></tr>
-<tr><td class="k">had</td><td class="m">mark mix</td><td>≃ Hadamard.</td></tr></table>
+<tr><td class="k">had</td><td class="m">mark mix</td><td>= −i·H, the Hadamard gate.</td></tr></table>
 <p>Syllables act on one or two qubits. Algorithms act on registers, so the next level names patterns that repeat across a register.</p>
 <h2>Next level — Words</h2>
 <p><b>Rule.</b> A word is a family of letter sequences indexed by register size or data, given by a finite expansion into syllables, letters and other words.</p>
@@ -171,35 +173,35 @@
 <tr><td class="k">spread(n)</td><td class="m">mix₁ mix₂ … mixₙ</td><td>Equal amplitudes on a fresh register. n letters.</td></tr>
 <tr><td class="k">read_all(n)</td><td class="m">read₁ … readₙ</td><td>Reads every qubit. n letters.</td></tr>
 <tr><td class="k">parity(S)</td><td class="m">M(Z_S)</td><td>Parity of the qubits in S, one letter. check is parity on two qubits.</td></tr>
-<tr><td class="k">zero_mark(n)</td><td class="m">∏ over S ≠ ∅ of R(Z_S, π/2ⁿ)</td><td>≃ I − 2|0…0⟩⟨0…0|. Compiles with ancillas to O(n) Toffoli gates.</td></tr>
+<tr><td class="k">zero_mark(n)</td><td class="m">∏ over every subset S of R(Z_S, π/2ⁿ)</td><td>= I − 2|0…0⟩⟨0…0|, exactly; the empty subset gives the letter of pure phase. Compiles with ancillas to O(n) Toffoli gates.</td></tr>
 <tr><td class="k">reflect(A)</td><td class="m">inv(A) zero_mark A</td><td>Reflection about A|0…0⟩. For A = spread: amplitude a → 2·mean − a.</td></tr>
-<tr><td class="k">ctrl(c, W)</td><td class="m">each R(P,t) in W → R(P,t/2) R(Z_c P,−t/2)</td><td>Runs W only when qubit c is 1. Doubles the letters. link(t) = ctrl(c, R(X,t)).</td></tr>
+<tr><td class="k">ctrl(c, W)</td><td class="m">each R(P,t) in W → R(P,t/2) R(Z_c P,−t/2)</td><td>Runs W only when qubit c is 1, with the exact phase of W. Doubles the letters. link(t) = ctrl(c, R(X,t)).</td></tr>
 <tr><td class="k">evolve(H,τ,r)</td><td class="m">(R(P₁,c₁δ/2) … R(P_L,c_Lδ) … R(P₁,c₁δ/2))<sup>r</sup>, δ = τ/r</td><td>≈ exp(−iHτ) for H = Σ c_j P_j. (2L − 1)·r letters.</td></tr>
 <tr><td class="k">iqft(k)</td><td class="m">had on each qubit; cphase(φ) = R(ZI,φ/4) R(IZ,φ/4) R(ZZ,−φ/4) between pairs</td><td>Inverse Fourier transform: 2k + 3k(k−1)/2 letters. Bit reversal is a relabeling.</td></tr>
-<tr><td class="k">mark(O)</td><td class="m">∏ over S of R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩. Defined with O below.</td></tr></table>
+<tr><td class="k">mark(O)</td><td class="m">∏ over S of R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩, exactly. Defined with O below. zero_mark is mark(O) for the f that is 1 at zero alone.</td></tr></table>
 
 <!-- section -->
 
 <h1>Phrases and the growth rule</h1>
-<p class="lead">Words prepare, transform and read registers. A phrase joins them into a complete task that ends in a classical answer.</p>
+<p class="lead">Words prepare, transform and read registers. A phrase joins them into a complete task with a stated input and output.</p>
 <h2>Next level — Phrases</h2>
-<p><b>Rule.</b> A phrase composes words with the grammar: sequence, power, loop, classical if. It ends in measurement and returns classical data.</p>
-<table class="t"><tr><th style="width:17%">Phrase</th><th style="width:45%">Formula over words</th><th>Task</th></tr>
-<tr><td class="k">correct₃</td><td class="m">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0) R(XII,π/2); (1,1) R(IXI,π/2); (0,1) R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden.</td></tr>
-<tr><td class="k">grover(O,r)</td><td class="m">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1.</td></tr>
-<tr><td class="k">qpe(U,k)</td><td class="m">spread(k), for j: ctrl(a_j, U^(2^j)), iqft(k), read_all(k)</td><td>Read an eigenphase of U into k bits.</td></tr>
-<tr><td class="k">amplify(A,O,r)</td><td class="m">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. grover is amplify with A = spread.</td></tr></table>
+<p><b>Rule.</b> A phrase composes words with the grammar: sequence, power, loop, classical if. Its signature names what it takes and what it returns: registers, a state, bits. A phrase that returns an answer ends in measurement.</p>
+<table class="t"><tr><th style="width:17%">Phrase</th><th style="width:45%">Formula over words</th><th>Task and what it returns</th></tr>
+<tr><td class="k">correct₃</td><td class="m">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0) R(XII,π/2); (1,1) R(IXI,π/2); (0,1) R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden. Returns the corrected state and the syndrome.</td></tr>
+<tr><td class="k">grover(O,r)</td><td class="m">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1. Returns n bits.</td></tr>
+<tr><td class="k">qpe(U,k)</td><td class="m">spread(k), for j: ctrl(a_j, U^(2^j)), iqft(k), read_all(k)</td><td>Read an eigenphase of U into k bits. Returns k bits and the eigenstate.</td></tr>
+<tr><td class="k">amplify(A,O,r)</td><td class="m">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. Returns the amplified state. grover is amplify with A = spread, followed by read_all.</td></tr></table>
 <h2>The growth rule</h2>
 <p>A pattern becomes a named element when it recurs. A new word or phrase enters the vocabulary when it has all five properties.</p>
 <table class="t"><tr><th style="width:5%">#</th><th style="width:18%">Property</th><th>Content</th></tr>
 <tr><td>1</td><td class="k">Expansion</td><td>A finite expansion into existing letters, syllables and words for every admissible size.</td></tr>
-<tr><td>2</td><td class="k">Action</td><td>A closed form of what it does: a unitary, or a measurement with its outcomes.</td></tr>
+<tr><td>2</td><td class="k">Action</td><td>A closed form of what it does, exact or with a stated error bound: a unitary with its phase, or a measurement with its outcomes.</td></tr>
 <tr><td>3</td><td class="k">Cost</td><td>Letter count, largest Pauli weight and ancillas, as functions of size.</td></tr>
-<tr><td>4</td><td class="k">Inverse</td><td>inv(W) for unitary words. Only unitary words, built from R alone, stand inside ctrl or reflect.</td></tr>
+<tr><td>4</td><td class="k">Inverse</td><td>inv(W) for turning words. Turning words, built from R alone, stand inside ctrl and reflect; asking words, which contain M, run forward and return bits.</td></tr>
 <tr><td>5</td><td class="k">Reuse</td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr></table>
-<p>Because every element expands into letters, every program has one cost model: a count of R and M letters with their Pauli weights.</p>
+<p>Because every element expands into letters, every program has one cost model: a count of R and M letters with their Pauli weights, taken on the compiled form. R letters are counted by their points: one point (π/2) is absorbed as a relabeling, two points (π/4) are Clifford turns, three points (π/8) are the costly turns of fault-tolerant hardware, and a free angle is synthesized from three-point turns.</p>
 <h2>From the language to the problem</h2>
-<p>Every element so far is built from M and R and is universal across problems. Algorithms also need problem knowledge: which answers are good, which energies are low enough. In MR that knowledge enters through one element, O.</p>
+<p>Every element so far is built from M and R and is universal across problems. Algorithms also need problem knowledge: which answers are good, which energies are low enough. That knowledge comes from the CPU in two forms. Data, such as the terms of a Hamiltonian or the edges of a graph, sets the crowns and angles of R. A rule, a function that the CPU computes, enters through one element, O.</p>
 
 <!-- section -->
 
@@ -224,16 +226,17 @@ O.bit(y)         # bit form into qubit y
 <table class="t"><tr><th style="width:18%">Element</th><th>Definition</th></tr>
 <tr><td class="k">Function</td><td>f : {0,1}ⁿ → {0,1}, given as machine code for the CPU: C, C++, Rust, or a lambda in the host language.</td></tr>
 <tr><td class="k">Promise</td><td>f is total on the whole domain, deterministic, free of side effects, and returns 0 or 1. A superposition queries every input at once, so the promise covers the whole domain.</td></tr>
-<tr><td class="k">CPU check</td><td>The runtime calls the machine code on every input and stores the truth table. For below_cut: 512 calls, 237 inputs marked.</td></tr>
+<tr><td class="k">Lift by table</td><td>For a small register the runtime calls the machine code on every input and stores the truth table. For below_cut: 512 calls, 237 inputs marked. This lift serves a rule on a readout register, where the search runs over the larger system behind it.</td></tr>
+<tr><td class="k">Lift by structure</td><td>For a large register the runtime lifts the function from the compiler IR of the program, operation by operation. This lift serves search over the input bits themselves, where the number of calls q measures the gain.</td></tr>
 <tr><td class="k">Phase form</td><td class="m">mark(O): |x⟩ → (−1)^f(x) |x⟩ = ∏_S R(Z_S, π ĉ_S),  ĉ_S = 2⁻ⁿ Σ_x f(x)(−1)^(S·x)</td></tr>
 <tr><td class="k">Bit form</td><td class="m">O.bit: |x,y⟩ → |x, y⊕f(x)⟩ = ∏_S R(Z_S⊗I, πĉ_S/2) R(Z_S⊗X, −πĉ_S/2)</td></tr>
-<tr><td class="k">Cost</td><td>c(O) per call, reported next to the number of calls q.</td></tr></table>
-<p>The bit form has the shape of link: link is the bit form of f(x) = x, up to a phase on the control. The oracle is therefore part of the same alphabet as everything else.</p>
+<tr><td class="k">Cost</td><td>c(O) per call, reported next to the number of calls q. The price of the oracle in a phrase is q · c(O).</td></tr></table>
+<p>The bit form has the shape of link: link(π/2) is the bit form of f(x) = x, up to a phase on the control. The oracle is therefore part of the same alphabet as everything else.</p>
 <h2>Lifting</h2>
 <table class="t"><tr><th style="width:30%">Lift of below_cut</th><th style="width:34%">Cost of one call</th><th>Use</th></tr>
-<tr><td>Walsh form (normative)</td><td>511 commuting R(Z_S) letters</td><td>Defines the meaning</td></tr>
+<tr><td>Walsh form (normative)</td><td>512 commuting R(Z_S) letters</td><td>Defines the meaning</td></tr>
 <tr><td>Reversible comparator</td><td>15 Toffoli gates, 7 ancillas, about 165 letters</td><td>What the runtime emits</td></tr></table>
-<p>Lifting by evaluation covers functions of up to about 20–24 input bits. Larger functions are lifted from the program itself, from its compiler IR.</p>
+<p>The lift by table covers registers of up to about 20–24 bits. In the example below the rule reads a 9-qubit readout register while the search runs over the 12 qubits of the molecule, so the table is the right lift. Larger functions are lifted by structure, from the compiler IR of the program.</p>
 <p>With letters, words, phrases and O in place, we can rewrite a complete algorithm.</p>
 
 <!-- section -->
@@ -396,12 +399,12 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></div></div></div>
 <tr><td>mark(O), one call</td><td class="m">≈ 165</td><td>15 Toffoli, 7 ancillas</td></tr>
 <tr><td>zero_mark(21)</td><td class="m">≈ 40 Toffoli</td><td>compiled with ancillas (estimate)</td></tr>
 <tr><td><b>Whole phrase</b></td><td class="m"><b>≈ 5.6 million</b></td><td>three runs of A; one oracle call</td></tr></table>
-<p>Pauli weights up to 13 give about 2.2 × 10⁷ two-qubit gates per run of A (estimate). This phrase is written for fault-tolerant hardware, and MR states its size before compilation.</p>
+<p>Pauli weights up to 13 give about 2.2 × 10⁷ two-qubit gates per run of A (estimate). Nearly all of these letters are free-angle turns of the evolution. This phrase is written for fault-tolerant hardware, and MR states its size before compilation.</p>
 
 <!-- section -->
 
 <h1>Why the program becomes smaller and simpler</h1>
-<p class="lead">The two versions describe the same circuit and the same physics. MR(O) removes what the hierarchy already defines.</p>
+<p class="lead">The two versions describe the same circuit and the same physics. The explicit version is written gate by gate, as the circuit runs. Circuit libraries name some of the same patterns; MR(O) derives every one of them from two letters, with one cost model.</p>
 <table class="t"><tr><th style="width:26%">Step</th><th style="width:13%">Explicit lines</th><th style="width:13%">MR(O) lines</th><th>What carries the difference</th></tr>
 <tr><td class="k">1 · Prepare the guess</td><td class="m">4</td><td class="m">2</td><td>registers declared by the problem only</td></tr><tr><td class="k">2 · Phase estimation</td><td class="m">26</td><td class="m">4</td><td>R(P,t) is a letter; ctrl, evolve, iqft are words</td></tr><tr><td class="k">3 · Oracle</td><td class="m">11</td><td class="m">6</td><td>the rule stays CPU code; lift makes it reversible</td></tr><tr><td class="k">4 · Amplification</td><td class="m">10</td><td class="m">1</td><td>one phrase; inverse and reflection follow from the words</td></tr><tr><td class="k">5 · Readout and symmetry</td><td class="m">5</td><td class="m">4</td><td>parity is one letter M(Z_S)</td></tr>
 <tr><td class="k">Total</td><td class="m"><b>56</b></td><td class="m"><b>17</b></td><td>MR(O) count includes the 5 lines of C for the rule</td></tr></table>
@@ -422,5 +425,5 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></div>
 <div class="grid2">
 <div class="box"><b>Physics as letters.</b> The Hamiltonian is a sum of Pauli strings, and so are its evolution, its symmetries and its readout. In MR each of them is directly one letter or one word.</div>
 <div class="box"><b>Patterns as words.</b> Phase estimation and amplification are named once, with expansion and cost, and reused. The search step here is the same phrase as Grover's search.</div>
-<div class="box"><b>Problem as code.</b> The only problem-specific logic, “energy below −2.5 Ha”, stays a CPU function. lift checks it and makes it coherent.</div>
+<div class="box"><b>Problem from the CPU.</b> The molecule enters as data, the terms of H. The rule, “energy below −2.5 Ha”, stays a CPU function; lift checks it and makes it coherent.</div>
 <div class="box"><b>Cost in one unit.</b> Each step reports letters and oracle calls, so the size of the algorithm is known from the program text.</div></div>
