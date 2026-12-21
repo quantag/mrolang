@@ -25,7 +25,7 @@ TODAY = datetime.date.today().isoformat()
 
 NAV = [
     ('script/', 'The Script', 'Script'),
-    ('book/', 'Book of Quantum Wisdom', 'Book'),
+    ('book/', 'The Algorithm Book', 'Algorithms'),
     ('concept/', 'Concept', 'Concept'),
     ('spec/', 'Specification', 'Spec'),
 ]
@@ -238,7 +238,7 @@ if x: R(ZI, pi/2)      # turn the sign back</pre>
 <section class="sec">
 <div class="tiles">
 <a class="tile" href="/script/"><div class="tk">The Script</div><div class="td">The signs of the alphabet: Fall, Turn and Seal, the marks, the table of letters, syllables, words, phrases and specimens of writing.</div></a>
-<a class="tile" href="/book/"><div class="tk">Book of Quantum Wisdom</div><div class="td">Eighteen quantum algorithms written in the language and in its script, from the Twins to Shor, HHL, VQE and QAOA.</div></a>
+<a class="tile" href="/book/"><div class="tk">The Algorithm Book</div><div class="td">Eighteen quantum algorithms written in the language and in its script, from the Twins to Shor, HHL, VQE and QAOA.</div></a>
 <a class="tile" href="/concept/"><div class="tk">Concept</div><div class="td">The hierarchy with its formulas, the growth rule, the oracle as a CPU lambda, and a molecule solved step by step.</div></a>
 <a class="tile" href="/spec/"><div class="tk">Specification</div><div class="td">The text form, the grammar, the normative expansion of every element and the cost model.</div></a>
 </div>
@@ -296,10 +296,10 @@ def page_book():
     body, toc2 = sections(frag)
     toc = [t for t in toc2 if t[0].startswith('how')] + toc + [t for t in toc2 if not t[0].startswith('how')]
     d = 'Eighteen quantum algorithms written in MR(O) and its script: Bell pair, teleportation, dense coding, Deutsch–Jozsa, Bernstein–Vazirani, Simon, Shor, Grover, amplitude estimation, phase estimation, HHL, VQE, QAOA.'
-    return layout('book/', 'The Book of Quantum Wisdom', d, 'The Book of Quantum Wisdom', 'MR(O) LANG · ALGORITHMS',
+    return layout('book/', 'The Algorithm Book', d, 'The Algorithm Book', 'MR(O) LANG · ALGORITHMS',
                   body, toc,
                   lead='Eighteen quantum algorithms, written in the language and in its script. Each recipe gives the task, the text in MR(O), the same text in signs, the number of calls to the Seal, and why it works.',
-                  jsonld=article_ld('book/', 'The Book of Quantum Wisdom', d))
+                  jsonld=article_ld('book/', 'The Algorithm Book', d))
 
 
 def page_concept():
