@@ -53,7 +53,7 @@
 <table class="t">
 <tr><th style="width:18%">Letter</th><th style="width:38%">Definition</th><th>Rules</th></tr>
 <tr><td class="tf">R(P, t)</td><td>exp(−itP) for a Pauli string P and a real angle t.</td><td>Unitary. inv(R(P,t)) = R(P,−t). R(P,π/2) ≃ P.</td></tr>
-<tr><td class="tf">M(P)</td><td>Returns b ∈ {0,1} with probability ‖Π_b ψ‖², Π_b = (I + (−1)<sup>b</sup>P)/2, and leaves Π_b ψ, normalized.</td><td>Not invertible. A statement that contains M has no inverse and cannot stand inside ctrl or reflect.</td></tr>
+<tr><td class="tf">M(P)</td><td>Returns b ∈ {0,1} with probability ‖Π_b ψ‖², Π_b = (I + (−1)<sup>b</sup>P)/2, and leaves Π_b ψ, normalized.</td><td>Irreversible. A statement that contains M runs forward only; ctrl and reflect take statements made of R alone.</td></tr>
 <tr><td class="tf">O = lift(f, bits = n)</td><td>An oracle for a classical function f : {0,1}<sup>n</sup> → {0,1}, given as machine code for the CPU.</td><td>Defined in section 6. Used through its phase form mark(O) and its bit form O.bit(y).</td></tr>
 </table>
 <div class="rule"><b>Postulate of completeness.</b> Rotations about Pauli strings of weight one and two generate every unitary, and M adds every readout and feedback. Every quantum algorithm is a sequence of M and R, with O supplying knowledge of the problem.</div></section>
@@ -106,8 +106,8 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <tr><th style="width:24%">Form</th><th>Meaning</th></tr>
 <tr><td class="tf">A B</td><td>Sequence: A, then B.</td></tr>
 <tr><td class="tf">W^r</td><td>W repeated r times.</td></tr>
-<tr><td class="tf">inv(W)</td><td>The letters of W in reverse order with negated angles. Defined only when W contains no M.</td></tr>
-<tr><td class="tf">ctrl(c, W)</td><td>Each R(P,t) in W becomes R(P,t/2) R(Z<sub>c</sub>P,−t/2). W runs only where qubit c is 1. Defined only when W contains no M.</td></tr>
+<tr><td class="tf">inv(W)</td><td>The letters of W in reverse order with negated angles. Defined for W made of R alone.</td></tr>
+<tr><td class="tf">ctrl(c, W)</td><td>Each R(P,t) in W becomes R(P,t/2) R(Z<sub>c</sub>P,−t/2). W runs only where qubit c is 1. Defined for W made of R alone.</td></tr>
 <tr><td class="tf">for j in a..b: W</td><td>Unrolls W once per value of j, in order. <span class="tf">for i:</span> runs over every qubit of the register in use.</td></tr>
 <tr><td class="tf">if b: W</td><td>W runs when the classical bit b is 1. Information flows forward only.</td></tr>
 <tr><td class="tf">word N = W</td><td>Binds the name N to W. A local definition is visible to the rest of the program.</td></tr>
@@ -124,7 +124,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <tr><td class="tf">mark</td><td class="tf">R(Z,π/2)</td><td>≃ Z.</td></tr>
 <tr><td class="tf">link(t)</td><td class="tf">R(IX,t/2) R(ZX,−t/2)</td><td>exp(−it |1⟩⟨1| ⊗ X). CNOT ≃ link(π/2) R(ZI,π/4).</td></tr>
 <tr><td class="tf">read</td><td class="tf">M(Z)</td><td>Reads one bit.</td></tr>
-<tr><td class="tf">check</td><td class="tf">M(ZZ)</td><td>Reads the parity of two bits and nothing else.</td></tr>
+<tr><td class="tf">check</td><td class="tf">M(ZZ)</td><td>Reads only the parity of two bits.</td></tr>
 <tr><td class="tf">had</td><td class="tf">mark mix</td><td>≃ Hadamard.</td></tr>
 </table>
 <h3>5.2 Words</h3>
@@ -146,7 +146,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <p>A phrase composes words with the grammar. It ends in measurement and returns classical data.</p>
 <table class="t">
 <tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Task</th></tr>
-<tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip without reading the data.</td></tr>
+<tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden.</td></tr>
 <tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1.</td></tr>
 <tr><td class="tf">qpe(U,k)</td><td class="tf">spread(k); for j: ctrl(a_j, U^(2^j)); iqft(k); read_all(k)</td><td>Read an eigenphase of U into k bits.</td></tr>
 <tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks.</td></tr>
@@ -181,7 +181,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre></section>
 <tr><td>1</td><td><b>Expansion</b></td><td>A finite expansion into existing letters, syllables and words for every admissible size.</td></tr>
 <tr><td>2</td><td><b>Action</b></td><td>A closed form of what it does: a unitary, or a measurement with its outcomes.</td></tr>
 <tr><td>3</td><td><b>Cost</b></td><td>Letter count, largest Pauli weight and ancillas, as functions of size.</td></tr>
-<tr><td>4</td><td><b>Inverse</b></td><td>inv(W) for unitary words. A word containing M has none.</td></tr>
+<tr><td>4</td><td><b>Inverse</b></td><td>inv(W) for unitary words, made of R alone.</td></tr>
 <tr><td>5</td><td><b>Reuse</b></td><td>At least two phrases use it. A pattern used once stays a local definition in its program.</td></tr>
 </table>
 <div class="rule"><b>Postulate of the script.</b> Every element of the text form has one sign in the <a href="/script/">script</a>, drawn from the signs of its expansion. The script and the text form say the same thing.</div></section>
