@@ -4,7 +4,7 @@
 
 Content fragments live in site/content/*.html; the glyphs of the script are
 drawn by site/glyphs.py. Output is plain HTML + CSS, served by GitHub Pages
-from the docs/ folder of the main branch.
+by the deploy workflow in quantag/qnative (rsync over SSH).
 """
 import datetime
 import html
@@ -343,9 +343,6 @@ def main():
     shutil.copytree(os.path.join(HERE, 'fonts'), os.path.join(OUT, 'fonts'))
     with open(os.path.join(OUT, 'favicon.svg'), 'w') as f:
         f.write(svg(R('', None), 1, (40, 160)).replace('class="gl "', ''))
-    with open(os.path.join(OUT, 'CNAME'), 'w') as f:
-        f.write('mrolang.org\n')
-    open(os.path.join(OUT, '.nojekyll'), 'w').close()
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
     urls = [('', '1.0'), ('script/', '0.9'), ('book/', '0.9'), ('concept/', '0.8'), ('spec/', '0.8')]
