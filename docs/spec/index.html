@@ -94,7 +94,7 @@ body       = simple { ";" simple } ;
 simple     = seq | assign ;
 
 taskdef    = "task" name "(" [ name { "," name } ] ")" "->" name ":" kind { "|" kind } block ;
-kind       = "read" | "verified" | "estimate" | "spent" | "classical" ;
+kind       = "sample" | "verified" | "estimate" | "spent" | "classical" ;
 block      = hline { hline } ;
 hline      = let | run | repeat | hif | return | kind ;
 let        = name "=" hexpr ;
@@ -165,7 +165,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <p>Every value a task returns carries exactly one kind. The kind states what the value promises.</p>
 <table class="t">
 <tr><th style="width:18%">Kind</th><th>Promise</th></tr>
-<tr><td class="tf">read</td><td>The bits of one run, as measured.</td></tr>
+<tr><td class="tf">sample</td><td>The bits of one run, as measured.</td></tr>
 <tr><td class="tf">verified</td><td>The check accepted the value on the CPU, such as O(x) = 1.</td></tr>
 <tr><td class="tf">estimate</td><td>A number with an error bar that holds with a stated probability.</td></tr>
 <tr><td class="tf">spent</td><td>The budget ran out before the check accepted a value.</td></tr>
@@ -213,7 +213,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <p>A task is a dialogue between the CPU and the QPU that ends in an answer of a stated kind: T = (F, S, C, B), with F a family of phrases, S the schedule that picks the next run from the bits already returned, C the check that accepts an answer, and B the budget. A task is fixed by its guarantee: any schedule that meets the guarantee is the same task. N = 2ⁿ is the size of the domain of the Seal.</p>
 <table class="t">
 <tr><th style="width:15%">Task</th><th style="width:22%">Phrase</th><th style="width:24%">Schedule and check</th><th style="width:13%">Kind</th><th>Guarantee</th></tr>
-<tr><td class="tf">sample(n)</td><td class="tf">spread read_all</td><td>One run.</td><td class="tf">read</td><td>Uniform bits.</td></tr>
+<tr><td class="tf">sample(n)</td><td class="tf">spread read_all</td><td>One run.</td><td class="tf">sample</td><td>Uniform bits.</td></tr>
 <tr><td class="tf">search(O)</td><td class="tf">grover(O,r)</td><td>r random below k; k grows by 6/5 after each miss. Check: O(x) = 1.</td><td class="tf">verified, spent</td><td>Expected q of order √(N/t) for t marked inputs.</td></tr>
 <tr><td class="tf">min(O)</td><td class="tf">grover with the threshold Seal “cost below y”</td><td>y falls to each verified better cost. Check: cost(x) = y.</td><td class="tf">verified</td><td>x is a least-cost input with probability ≥ 1/2 within 22.5√N + 1.4 lg²N calls.</td></tr>
 <tr><td class="tf">count(O)</td><td class="tf">qpe of the step mark(O) reflect(spread)</td><td>One run.</td><td class="tf">estimate</td><td>The count within ε with probability ≥ 8/π².</td></tr>

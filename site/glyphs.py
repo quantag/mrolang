@@ -271,7 +271,7 @@ def turn_O(P='Y'):   return word([R('Z*' + P, 'seal', tie='all')])
 def verdict(kind):
     """the closing mark of a task: where the answer meets the classical world"""
     w, cx = 40, 20
-    if kind == 'read':
+    if kind == 'sample':
         return G(w, line(cx - 11, BY + 12, cx + 11, BY + 12, 3))
     s = dot(cx, BY, 13, c=RED, fill=False, w=4)
     if kind == 'verified':
