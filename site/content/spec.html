@@ -5,6 +5,7 @@
 <tr><td><b>Qubit</b></td><td>A fresh qubit starts in |0⟩. Qubits are named by register and index, <span class="tf">sys[3]</span>, or by a bare name for a register of size one.</td></tr>
 <tr><td><b>Pauli string</b></td><td>A word over I, X, Y, Z. The first symbol acts on the first qubit of the target list; with the target list left out, the string addresses the qubits in the order of their declaration. A string of one symbol with several targets applies to each target in turn. <span class="tf">Z_S</span> is Z on every qubit of the set S and I elsewhere, and <span class="tf">X_i</span> is X on qubit i. The string of I alone is the letter of pure phase.</td></tr>
 <tr><td><b>Bit</b></td><td>A classical value 0 or 1 returned by M. Bits are named by assignment and may control later statements.</td></tr>
+<tr><td><b>Bit order</b></td><td>A register holds a whole number: its first qubit, in the order of the declaration, is bit 0, the lowest. read_all, iqft, qft and qpe read and write values in this order: <span class="tf">m = read_all(ph)</span> gives m = Σ<sub>j</sub> 2<sup>j</sup> b<sub>j</sub> for the bit b<sub>j</sub> of ph[j].</td></tr>
 <tr><td><b>Time order</b></td><td><span class="tf">A B</span> applies A first, then B.</td></tr>
 <tr><td><b>Equivalence</b></td><td>≃ is equality up to a global phase. For a whole program a compiler may emit any sequence of letters with the same action up to a global phase. Inside ctrl the phase of a text is physical: there the compiler keeps the exact action of the normative expansion. A compiled form may borrow fresh ancillas and returns them to |0⟩.</td></tr>
 <tr><td><b>Host</b></td><td>The classical computer that runs the program: it calls tasks, holds their classical state between runs and receives each answer with its kind.</td></tr>
@@ -164,7 +165,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <tr><td class="tf">reflect(A)</td><td class="tf">inv(A) zero_mark A</td><td>= I − 2 A|0…0⟩⟨0…0|A†, the reflection about A|0…0⟩.</td></tr>
 <tr><td class="tf">ctrl(c, W)</td><td class="tf">R(P,t) → R(P,t/2) R(Z_c P,−t/2)</td><td>Runs W only when qubit c is 1, with the exact phase of W. Doubles the letters.</td></tr>
 <tr><td class="tf">evolve(H,τ,r)</td><td class="tf">(R(P₁,c₁δ/2) … R(P_L,c_Lδ) … R(P₁,c₁δ/2))<sup>r</sup>, δ = τ/r</td><td>≈ exp(−iHτ) for H = Σ c_j P_j. (2L − 1)·r letters.</td></tr>
-<tr><td class="tf">iqft(k)</td><td class="tf">had on each qubit; cphase(φ) = R(ZI,φ/4) R(IZ,φ/4) R(ZZ,−φ/4) between pairs</td><td>Inverse Fourier transform. 2k + 3k(k−1)/2 letters. Bit reversal is a relabeling.</td></tr>
+<tr><td class="tf">iqft(k)</td><td class="tf">had on each qubit; cphase(φ) = R(ZI,φ/4) R(IZ,φ/4) R(ZZ,−φ/4) between pairs</td><td>Inverse Fourier transform, exactly: Σ<sub>b</sub> e<sup>2πi ab/2<sup>k</sup></sup>|b⟩/√2<sup>k</sup> → |a⟩. 2k + 3k(k−1)/2 letters; the bit reversal is part of the word, as a relabeling or as swaps. qft(k) = inv(iqft(k)).</td></tr>
 <tr><td class="tf">mark(O)</td><td class="tf">∏<sub>S</sub> R(Z_S, π ĉ_S)</td><td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩, exactly.</td></tr>
 <tr><td class="tf">O.bit(y)</td><td class="tf">∏<sub>S</sub> R(Z_S⊗I, πĉ_S/2) R(Z_S⊗X, −πĉ_S/2)</td><td>|x,y⟩ → |x, y⊕f(x)⟩, exactly.</td></tr>
 </table>
@@ -173,9 +174,9 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <table class="t">
 <tr><th style="width:18%">Phrase</th><th style="width:44%">Expansion</th><th>Purpose and what it returns</th></tr>
 <tr><td class="tf">correct₃</td><td class="tf">a = M(ZZI) b = M(IZZ); if (a,b) = (1,0): R(XII,π/2); (1,1): R(IXI,π/2); (0,1): R(IIX,π/2)</td><td>Locate and undo one bit flip while the data stays hidden. Returns the corrected state and the syndrome (a,b).</td></tr>
-<tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1. Returns n bits.</td></tr>
+<tr><td class="tf">grover(O,r)</td><td class="tf">spread (mark(O) reflect(spread))<sup>r</sup> read_all</td><td>Find an x with f(x) = 1. Returns n bits. The Seal stands on its register (section 6).</td></tr>
 <tr><td class="tf">qpe(U,k)</td><td class="tf">spread(k); for j: ctrl(a_j, U^(2^j)); iqft(k); read_all(k)</td><td>Read an eigenphase of U into k bits. Returns k bits and the eigenstate.</td></tr>
-<tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. Returns the amplified state.</td></tr>
+<tr><td class="tf">amplify(A,O,r)</td><td class="tf">A (mark(O) reflect(A))<sup>r</sup></td><td>Raise the probability of the part of A|0⟩ that O marks. Returns the amplified state. The Seal stands on its register (section 6).</td></tr>
 </table>
 <h2>5.4 Tasks</h2>
 <p>A task is a dialogue between the CPU and the QPU that ends in an answer of a stated kind: T = (F, S, C, B), with F a family of phrases, S the schedule that picks the next run from the bits already returned, C the check that accepts an answer, and B the budget. A task is fixed by its guarantee: any schedule that meets the guarantee is the same task. N = 2ⁿ is the size of the domain of the Seal.</p>
@@ -220,6 +221,7 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 <tr><td><b>Bit form</b></td><td>O.bit(y): |x,y⟩ → |x, y⊕f(x)⟩. link(π/2) is the bit form of f(x) = x, up to a phase on the control.</td></tr>
 <tr><td><b>Several outputs</b></td><td>O.bits(x, y) for f : {0,1}<sup>n</sup> → {0,1}<sup>m</sup> is one call, written as m bit forms under a comb.</td></tr>
 <tr><td><b>Angle form</b></td><td>turn(O, Y) = ∏<sub>S</sub> R(Z_S⊗Y, θ̂_S/2) for a function θ(x) to angles, with θ̂ its Walsh transform: the last qubit turns by θ(x).</td></tr>
+<tr><td><b>Register</b></td><td>mark(O), O.bit, grover and amplify place the n input qubits of the Seal by this rule: the qubits named with <span class="tf">on</span>; else the one register of exactly n qubits; else all qubits of the program, when it holds exactly n. In every other program the text names them with <span class="tf">on</span>.</td></tr>
 <tr><td><b>Classical use</b></td><td>O(m) applied to a measured value is an ordinary CPU call.</td></tr>
 </table>
 
@@ -260,3 +262,12 @@ if O(m) and n = 0 and up = 1: E = energy_of(m)</pre>
 </table>
 <p>Meaning is fixed at every level by what the level returns. A word is fixed by its action, with its exact phase. A task is fixed by its guarantee.</p>
 <div class="rule"><b>Postulate of the script.</b> Every element of the text form has one sign in the <a href="/script/">script</a>, drawn from the signs of its expansion. The script and the text form say the same thing.</div>
+
+<!-- section -->
+<h1>9. The reference compiler</h1>
+<p>The reference compiler of QNative, <span class="tf">runtime/qisa2/mro.py</span> in the <a href="https://github.com/quantag/qnative">open repository</a>, compiles a program in the text form into one QISA 2.0 text. A letter stays a letter; each word of the vocabulary becomes the QISA 2.0 word with the same normative expansion; inv, ctrl and powers become flags and powers of entries; <span class="tf">for</span> unrolls; <span class="tf">if</span> becomes a conditional entry.</p>
+<table class="t">
+<tr><th style="width:24%">Level</th><th>In the compiler</th></tr>
+<tr><td><b>Letters, words, phrases</b></td><td>Compiled from the text form, with the bit order of section 1 and the register rule of section 6. The program of the hydrogen chain on the <a href="/concept/">Concept</a> page compiles as written, on 21 qubits.</td></tr>
+<tr><td><b>Tasks</b></td><td>Run as dialogues of the host. The tasks of the vocabulary (section 5.4) come with the runtime library, <span class="tf">runtime/qisa2/tasks.py</span>, and call compiled phrases. Task definitions written in the text form enter the compiler in its next version.</td></tr>
+</table>
